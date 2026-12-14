@@ -40,3 +40,9 @@
 - LRA-021: standalone differential metadata note; nullity proof candidate and evaluable residue map review pending.
 - LRA-017: coupled rank-two solver note and executable compact fixture; independent instrumented transcription checked 4,455 assertions on nine infinite-name cases. Restricted family only.
 - Original manuscript and previous notes preserved. No external review or originality claim.
+
+## 2026-12-14 — residue calibration, nullity audit and sine signatures
+- LRA-013: nonzero coefficient residue and compatibility-map classification, finite labels, zero-inclusive consistency candidate.
+- LRA-021: independent internal nullity audit, including nonrectangular support and fixed-order compiler.
+- LRA-022: same-reflection sine obstruction, identification with established circular-unit signatures, independently reproduced rank statistics and Python fixture. Mixed scalar cases remain open.
+- Previous notes and manuscript preserved; no originality or external review claim.
