@@ -23,3 +23,10 @@
 ## 2026-12-14 — rank elevation and general dihedral obstruction
 - LRA-016/018: finite parallelization rank elevation, independent countable check, adaptive product and known finite-depth candidate; corrected bibliographic attribution for Brattka–Gherardi.
 - LRA-012: generalized the stable continuous equivariant obstruction to odd dihedral order with unit weights; independent internal reconstruction, not external refereeing.
+
+## 2026-12-14 — finite stopping, ancillary cost and reproducibility
+- LRA-018: independent known-depth verification, finite stopping degree C_N, strictness proof; variable-rank bounded-round candidate.
+- LRA-019: conductor parity and sharp two-plane cost (same-conductor case conditional on prior topology); mixed scalar case remains open.
+- LRA-004: independent differential manuscript audit and refined shift with explicit failed-hypothesis examples.
+- LRA-017: executable Python regression fixture, 14,470 exact assertions reproduced.
+- No full manuscript replacement or external peer review; no originality claim.
