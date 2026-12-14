@@ -19,3 +19,7 @@
 - LRA-014: independent finite-product audit; LRA-016: elementary countable parallelization equivalence to lim.
 - LRA-012/015: deposited the continuous p=5/A5 obstruction proof candidate after independent internal reconstruction and primary-source checks.
 - Prior notes retained; all results remain unrefereed and originality unestablished.
+
+## 2026-12-14 — rank elevation and general dihedral obstruction
+- LRA-016/018: finite parallelization rank elevation, independent countable check, adaptive product and known finite-depth candidate; corrected bibliographic attribution for Brattka–Gherardi.
+- LRA-012: generalized the stable continuous equivariant obstruction to odd dihedral order with unit weights; independent internal reconstruction, not external refereeing.
