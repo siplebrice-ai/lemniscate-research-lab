@@ -15,3 +15,5 @@ Geometric models, symmetry and representation bounds.
 - [LRA-022 — Sine signatures and cyclotomic units](2026-12-14-LRA-022-sine-signatures.md): same-reflection obstruction without mixed scalars, circular signature rank and full-rank family.
 
 - [LRA-022 — Conductor separation and powers of three](2026-12-14-LRA-022-conductor-separation.md): strict composite-order improvement and infinite-family classification conditional on Euler lemma.
+
+- [LRA-022 — Cyclotomic class-number bridge](2026-12-14-LRA-022-cyclotomic-class-number-bridge.md): 49 prime-power towers; arithmetic checked, geometric deductions conditional on prior lemmas.
