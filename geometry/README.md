@@ -7,3 +7,5 @@ Geometric models, symmetry and representation bounds.
 - [LRA-012/015 — Figure-eight knot obstruction](2026-12-14-LRA-012-figure-eight-obstruction.md): unrestricted continuous equivariant even-root obstruction at p=5, internally reconstructed; external review pending.
 
 - [LRA-012 — General odd-dihedral obstruction](2026-12-14-LRA-012-general-dihedral-obstruction.md): stable continuous even-root criterion, internally reconstructed; external review pending.
+
+- [LRA-019 — Conductor parity and ancillary cost](2026-12-14-LRA-019-conductor-parity-and-ancillary-cost.md): fixed-space parity, conditional sharp two-plane cost and unresolved mixed scalar stabilization.
