@@ -9,3 +9,5 @@ Definitions, algebraic structures and computational complexity.
 
 - [LRA-009 — Final certificate audit and rank-one correction](2026-12-14-LRA-009-certificate-audit-and-correction.md): independently audited support argument and repaired fixed-order reduction.
 - [LRA-014/016 — Finite product audit and countable parallelization](2026-12-14-LRA-014-audit-and-countable-parallelization.md): independently checked finite classification and countable limit degree.
+
+- [LRA-016/018 — Finite batches and adaptive depth](2026-12-14-LRA-016-018-finite-batches-and-adaptivity.md): finite rank elevation, countable endpoint, adaptive product and known-depth candidate.
