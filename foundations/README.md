@@ -21,3 +21,6 @@ Definitions, algebraic structures and computational complexity.
 
 - [LRA-013 — Calibrated residue and zero boundary](2026-12-14-LRA-013-calibrated-residue-and-zero-boundary.md): nonzero fragment reconstructed; zero-inclusive consistency classification candidate.
 - [LRA-021 — Independent nullity audit](2026-12-14-LRA-021-independent-nullity-audit.md): fixed actual order lower bound and nested triangular induction independently supported; upper conditional on §7.
+
+- [LRA-023/024 — Zero-boundary audit and arbitrary-list extension](2026-12-14-LRA-023-zero-boundary-audit.md): independent fixed-power proof; general zero-allowed operator list candidate conditional on §7.
+- [LRA-004/021 — Differential metadata supplement](2026-12-14-LRA-004-differential-metadata-supplement.md): reviewed nonzero results and maximal known-defect candidate.
