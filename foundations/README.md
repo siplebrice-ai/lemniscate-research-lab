@@ -27,3 +27,5 @@ Definitions, algebraic structures and computational complexity.
 
 - [LRA-024 — General zero-allowed consistency](2026-12-14-LRA-024-general-zero-allowed-consistency.md): independent gate audit; upper bound conditional on §7.
 - [LRA-021 — Sparse exact readouts](2026-12-14-LRA-021-sparse-readouts.md): full inversion degree from one exact solution coefficient, candidate pending cross-track review.
+
+- [LRA-026 — Finite-labelled ordinal minima](2026-12-14-LRA-026-finite-labelled-minima.md): variable supplied finite column count, exact common-A normalization degree and cross-rank incomparability; internally reconstructed proof candidate pending independent adversarial review.
