@@ -30,3 +30,7 @@
 - LRA-004: independent differential manuscript audit and refined shift with explicit failed-hypothesis examples.
 - LRA-017: executable Python regression fixture, 14,470 exact assertions reproduced.
 - No full manuscript replacement or external peer review; no originality claim.
+
+## 2026-12-14 — manuscript integration and variable-rank audit
+- LRA-004: versioned LaTeX draft with independently audited differential section; original retained. Other sections unchanged and unrefereed.
+- LRA-020: independently reconstructed variable-rank theorem and order asymmetry, with executable ordinal coding fixture. No priority or external review claim.
