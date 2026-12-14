@@ -52,3 +52,5 @@
 - Added conductor-separated cosine obstruction and power-of-three classification conditional on the Euler lemma; independent finite rank verification (LRA-022).
 - Added a versioned nonzero differential metadata supplement; maximal known-defect extension awaits separate audit (LRA-004/021).
 - Prior source preserved; no external review or novelty claim.
+
+- 2026-12-14: Added LRA-024 general consistency audit, LRA-022 cyclotomic bridge, LRA-021 exact coefficient readout candidate, and LRA-017 rank-two solver design. Preserved manuscript and previous evidence classifications.
