@@ -3,3 +3,5 @@
 Geometric models, symmetry and representation bounds.
 
 - [Simultaneous equivariant roots of commuting involutions (LRA-008)](2026-12-14-LRA-008-equivariant-roots.md) — 2026-12-14.
+
+- [LRA-012/015 — Figure-eight knot obstruction](2026-12-14-LRA-012-figure-eight-obstruction.md): unrestricted continuous equivariant even-root obstruction at p=5, internally reconstructed; external review pending.
