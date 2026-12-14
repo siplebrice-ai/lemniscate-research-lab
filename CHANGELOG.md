@@ -34,3 +34,9 @@
 ## 2026-12-14 — manuscript integration and variable-rank audit
 - LRA-004: versioned LaTeX draft with independently audited differential section; original retained. Other sections unchanged and unrefereed.
 - LRA-020: independently reconstructed variable-rank theorem and order asymmetry, with executable ordinal coding fixture. No priority or external review claim.
+
+## 2026-12-14 — relative Euler obstruction, metadata and coupled implementation
+- LRA-019: internally reconstructed two-plane mixed scalar classification, D_10 arbitrary multiplicities, and incomplete combined parity test at p=15 and 17.
+- LRA-021: standalone differential metadata note; nullity proof candidate and evaluable residue map review pending.
+- LRA-017: coupled rank-two solver note and executable compact fixture; independent instrumented transcription checked 4,455 assertions on nine infinite-name cases. Restricted family only.
+- Original manuscript and previous notes preserved. No external review or originality claim.
