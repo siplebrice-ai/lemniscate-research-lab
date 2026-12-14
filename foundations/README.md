@@ -11,3 +11,6 @@ Definitions, algebraic structures and computational complexity.
 - [LRA-014/016 — Finite product audit and countable parallelization](2026-12-14-LRA-014-audit-and-countable-parallelization.md): independently checked finite classification and countable limit degree.
 
 - [LRA-016/018 — Finite batches and adaptive depth](2026-12-14-LRA-016-018-finite-batches-and-adaptivity.md): finite rank elevation, countable endpoint, adaptive product and known-depth candidate.
+
+- [LRA-018 — Finite stopping and rank choice](2026-12-14-LRA-018-finite-stopping-and-rank-choice.md): strict separation of supplied depth and unbounded finite stopping; variable-rank extension candidate.
+- [LRA-004 — Differential manuscript audit](2026-12-14-LRA-004-differential-manuscript-audit.md): independently audited hypotheses, splitting, sharp thresholds and counterexamples.
