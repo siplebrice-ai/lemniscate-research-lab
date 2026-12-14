@@ -11,3 +11,5 @@ Geometric models, symmetry and representation bounds.
 - [LRA-019 — Conductor parity and ancillary cost](2026-12-14-LRA-019-conductor-parity-and-ancillary-cost.md): fixed-space parity, conditional sharp two-plane cost and unresolved mixed scalar stabilization.
 
 - [LRA-019 — Relative Euler-class obstruction](2026-12-14-LRA-019-relative-euler-obstruction.md): resolves two-plane mixed scalar stabilization by internal proof reconstruction; general parity test has counterexamples to completeness at p=15 and 17.
+
+- [LRA-022 — Sine signatures and cyclotomic units](2026-12-14-LRA-022-sine-signatures.md): same-reflection obstruction without mixed scalars, circular signature rank and full-rank family.
