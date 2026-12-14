@@ -17,3 +17,5 @@ Geometric models, symmetry and representation bounds.
 - [LRA-022 — Conductor separation and powers of three](2026-12-14-LRA-022-conductor-separation.md): strict composite-order improvement and infinite-family classification conditional on Euler lemma.
 
 - [LRA-022 — Cyclotomic class-number bridge](2026-12-14-LRA-022-cyclotomic-class-number-bridge.md): 49 prime-power towers; arithmetic checked, geometric deductions conditional on prior lemmas.
+
+- [LRA-022 — Marked arrangement cohomology](2026-12-14-LRA-022-marked-arrangement-cohomology.md): relative Thom/Gysin calculation and ordinary universal-cover cup/Massey degree limitation; internally reconstructed candidate, mixed root problem remains open.
