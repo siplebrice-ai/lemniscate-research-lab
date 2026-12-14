@@ -18,3 +18,6 @@ Definitions, algebraic structures and computational complexity.
 - [LRA-020 — Variable-rank ordinal minima and order asymmetry](2026-12-14-LRA-020-variable-rank-order-asymmetry.md): independent internal audit of the variable-rank bounded-depth theorem, exact product coding and noncommutativity.
 
 - [LRA-021 — Differential metadata](2026-12-14-LRA-021-differential-metadata.md): actual order, basis information, finite-answer nullity candidate and evaluable compatibility maps.
+
+- [LRA-013 — Calibrated residue and zero boundary](2026-12-14-LRA-013-calibrated-residue-and-zero-boundary.md): nonzero fragment reconstructed; zero-inclusive consistency classification candidate.
+- [LRA-021 — Independent nullity audit](2026-12-14-LRA-021-independent-nullity-audit.md): fixed actual order lower bound and nested triangular induction independently supported; upper conditional on §7.
