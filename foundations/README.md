@@ -14,3 +14,5 @@ Definitions, algebraic structures and computational complexity.
 
 - [LRA-018 — Finite stopping and rank choice](2026-12-14-LRA-018-finite-stopping-and-rank-choice.md): strict separation of supplied depth and unbounded finite stopping; variable-rank extension candidate.
 - [LRA-004 — Differential manuscript audit](2026-12-14-LRA-004-differential-manuscript-audit.md): independently audited hypotheses, splitting, sharp thresholds and counterexamples.
+
+- [LRA-020 — Variable-rank ordinal minima and order asymmetry](2026-12-14-LRA-020-variable-rank-order-asymmetry.md): independent internal audit of the variable-rank bounded-depth theorem, exact product coding and noncommutativity.
