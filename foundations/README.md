@@ -24,3 +24,6 @@ Definitions, algebraic structures and computational complexity.
 
 - [LRA-023/024 — Zero-boundary audit and arbitrary-list extension](2026-12-14-LRA-023-zero-boundary-audit.md): independent fixed-power proof; general zero-allowed operator list candidate conditional on §7.
 - [LRA-004/021 — Differential metadata supplement](2026-12-14-LRA-004-differential-metadata-supplement.md): reviewed nonzero results and maximal known-defect candidate.
+
+- [LRA-024 — General zero-allowed consistency](2026-12-14-LRA-024-general-zero-allowed-consistency.md): independent gate audit; upper bound conditional on §7.
+- [LRA-021 — Sparse exact readouts](2026-12-14-LRA-021-sparse-readouts.md): full inversion degree from one exact solution coefficient, candidate pending cross-track review.
