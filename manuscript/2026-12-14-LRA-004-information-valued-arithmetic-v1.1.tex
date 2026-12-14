@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Information-valued arithmetic: Ordinal laws for inversion in iterated Laurent series},pdfsubject={Research manuscript for review},pdfkeywords={Weihrauch reducibility, Laurent series, ordinal minimum, inversion, differential equations}}
+\usepackage{fancyhdr}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.18em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Information-valued arithmetic}
+\fancyhead[R]{\small Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\IW}{\equiv_{\mathrm W}}
+\newcommand{\LW}{\leq_{\mathrm W}}
+\newcommand{\SW}{<_{\mathrm W}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\Val}{\operatorname{Val}}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\Col}{\operatorname{ColMin}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\Solve}{\operatorname{LinSolve}}
+\newcommand{\Pow}{\operatorname{Power}}
+\newcommand{\LPO}{\operatorname{LPO}}
+\newcommand{\lemop}[1]{\infty_{#1}}
+\title{\vspace{-1.2em}\textbf{Information-valued arithmetic:}\\[0.2em]
+Ordinal laws for inversion in iterated Laurent series}
+\author{Research manuscript for review\\\small Authorship and affiliation to be confirmed}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+We study the computational content of multiplicative inversion, denoted by $\lemop{x}$, in iterated Laurent-series fields equipped with nested coefficient names and supplied lower support bounds. Writing $I_r$ for inversion on promised nonzero elements of a rank-$r$ field and $Z_r$ for its extension by $Z_r(0)=0$, we identify their Weihrauch degrees with minimum selection on the ordinals $\omega^{r-1}$ and $\omega^{r-1}+1$, respectively. Minimum selection yields exact laws for independent and sequential information: $I_r^*\IW I_r$, $Z_r^{\times m}\IW\Min_{\omega^{r-1}m+1}$, $Z_r^*\IW I_{r+1}$, and $I_r\star I_s\IW I_{r+s-1}$. Mixed sequential products exhibit strict noncommutativity. We also classify fixed-power existence as a binary, colored-minimum problem, showing that its ordinal discontinuity level does not determine its full Weihrauch degree. Finally, for a specified derivation on these fields, a common leading-scale certificate suffices to classify and solve arbitrary nonzero finite-order linear differential equations. The differential-solving degree is $I_r$, independent of differential order. These results concern the information required by a representation, not running time or an absolute complexity of field elements.
+\end{abstract}
+\noindent\textbf{Keywords:} Weihrauch reducibility; Laurent series; higher-rank valuation; finite parallelization; ordinal minimum; formal differential equations; zero tests.
+
+\section{Introduction}
+The arithmetic identity $x\lemop{x}=1$ for $x\ne0$ is elementary. Its computational content changes, however, when a number is supplied through nested, finitely accessible coefficient observations. A leading term at one scale may require a zero test involving an entire series at another scale. For instance, with independent formal parameters $t,u$, ordered so that $u$ is smaller than every positive power of $t$, one has
+\begin{equation}\label{eq:zeroindicator}
+ [u^{-1}]\lemop{A+u}=\begin{cases}1,&A=0,\\0,&A\ne0,\end{cases}\qquad A\in\Q((t)).
+\end{equation}
+Thus inversion of an element known to be nonzero can require deciding whether a different element vanishes identically. This phenomenon motivates a classification by \emph{information} rather than the number of elementary arithmetic operations.
+
+We use Weihrauch reducibility, the established framework for comparing the uniform computational resources required to solve problems on represented spaces \cite{BGP,BP}. Minimum selection on a positively enumerated subset of $\N$ is a standard representative of $\LPO^*$ \cite[Proposition 1]{PS}; it must not be confused with minimum selection from negative information, which has a different complexity. Computation with relaxed multivariate Laurent series and the central importance of zero tests already appear in van der Hoeven's work \cite{vdH}. Valued differential fields and logarithmic-exponential scales are extensively developed in asymptotic differential algebra \cite{ADH}. The purpose here is not to replace those theories or to introduce a new field operation. Rather, it is to calculate the degrees of particular arithmetic interfaces and their interactions. The results below are presented with proofs; priority in the literature has not been established.
+
+The principal phenomenon is the distinction between a finite parallel batch of ordinary inversions and a finite parallel batch of inversions totalized at zero. In the former case the degree remains unchanged. In the latter case it rises by a full infinitesimal rank. A second phenomenon is that totalization breaks the commutativity of sequential information costs. We then examine the scope of this classification in nonlinear decisions and formal differential solving.
+
+\section{Representations and computational conventions}
+For $r\ge1$ let
+\[
+ K_0=\Q,\qquad K_r=K_{r-1}((t_r)).
+\]
+We write $t_1$ for the innermost variable and $t_r$ for the outermost. An element of $K_r$ is a formal Laurent series $X=\sum_{j\ge b}X_jt_r^j$, with $X_j\in K_{r-1}$. The order is determined by the first nonzero rational coefficient in the recursively leading monomial. For $X\ne0$ the valuation is
+\[
+ v(X)=(m_r,\ldots,m_1)\in\Z^r
+\]
+with lexicographic order, outermost coordinate first; its leading rational coefficient is denoted by $\lc(X)$. Set $v(0)=+\infty$ as a separate valuation symbol. In the formulas below $\lemop{X}$ is the field inverse of a nonzero element, not a magnitude infinity.
+
+\begin{definition}[Nested coefficient names]\label{def:names}
+At rank zero a name supplies an exact rational. At rank $r>0$ a name supplies an integer lower bound $b$ for the outer support and a procedure (or oracle) giving a rank-$(r-1)$ name of $X_j$ for each $j\ge b$. Coefficients below $b$ are zero. At each nested node the supplied lower bound may depend on the outer prefix and need not be sharp. In particular a name of zero need not identify itself as a name of zero. All statements about computability are uniform on these names, which may themselves be noncomputable.
+\end{definition}
+
+The representation permits exact addition, negation, multiplication, coefficient extraction, and the partial derivations $\partial_{t_j}$, all computably. Indeed the coefficient of an outer product at exponent $h$ is a finite convolution over indices $i+j=h$ allowed by the two lower bounds. This argument recurses to exact rational arithmetic. Sums and products have computable lower support bounds whether or not cancellation occurs. Partial differentiation shifts the relevant bound by at most one and multiplies coefficients by known integers. A computable enumeration of all nonzero rational coefficients can be obtained by dovetailing the valid nested indices.
+
+For a nonzero element with a given valuation, inversion is computable. At an outer stage write
+\[
+ X=t_r^m(a_0+a_1t_r+\cdots),\qquad a_0\ne0.
+\]
+The inverse is $t_r^{-m}\sum_{n\ge0}b_nt_r^n$ with
+\begin{equation}\label{eq:invrec}
+ b_0=\lemop{a_0},\qquad b_n=-b_0\sum_{i=1}^n a_i b_{n-i}.
+\end{equation}
+The remaining coordinates of the valuation identify the leading term of $a_0$ and hence justify its recursive inversion. At rank one, finding the leading rational coefficient of a promised nonzero series is a terminating search. This is not so for finding the first nonzero \emph{series-valued} outer coefficient.
+
+\begin{definition}[Problems and ordinal selections]
+Let $I_r$ be $X\mapsto\lemop X$ on $K_r\setminus\{0\}$ and let $Z_r$ be $I_r$ extended by $Z_r(0)=0$. Let $\Min_\alpha$ take a positive enumeration of a nonempty subset of a fixed computably presented well-order of type $\alpha$ to its least element. Enumerations may repeat elements and contain pauses. Outputs are discrete codes. We use the standard lexicographic presentation of $\omega^k$ on $\N^k$ (with $\N^0$ a singleton), and the standard block presentations of ordinal sums and products. In particular adjoining a terminal element gives $\omega^k+1$.
+\end{definition}
+A reduction $f\LW g$ uses a computable preprocessor, one call to $g$, and a computable postprocessor with access to the original input. We use $f\times g$ for independent product, $f^*$ for arbitrary finite parallelization with the number of inputs supplied, and $f\star g$ for the compositional product, with $g$ called before $f$; see \cite{BGP,BP}. The results do not concern the stronger variant of reducibility in which the postprocessor lacks the original input.
+
+\section{Inversion and ordinal minimum selection}
+A convenient way to recover a valuation from an inverse name uses Euler derivatives $E_j=t_j\partial_{t_j}$. Put
+\[
+ \operatorname{ct}(X)=[t_r^0]\cdots[t_1^0]X,
+\]
+where the outer coefficients are extracted first.
+\begin{lemma}[Valuation recovery]\label{lem:euler}
+If $X\ne0$ then
+\begin{equation}\label{eq:euler}
+ \operatorname{ct}\big(E_j(X)\lemop X\big)=m_j,
+ \qquad v(X)=(m_r,\ldots,m_1).
+\end{equation}
+Consequently a name of $X$ together with a name of its inverse computes its full valuation.
+\end{lemma}
+\begin{proof}
+At the outermost scale write $X=t_r^{m_r}A(1+U)$ with $A\in K_{r-1}^\times$ and $U$ of positive outer valuation. The logarithmic derivative of the product is the sum of the logarithmic derivatives. Each $E_j$ preserves outer exponents, and $E_j(U)/(1+U)$ has positive outer valuation. Thus the outer constant coefficient is $m_r$ for $j=r$, and $E_j(A)/A$ for $j<r$. Iterating gives the result.
+\end{proof}
+
+\begin{theorem}[Inversion and zero extension]\label{thm:inverse}
+For every finite $r\ge1$,
+\begin{equation}\label{eq:inverse}
+ I_r\IW\Min_{\omega^{r-1}},\qquad
+ Z_r\IW\Min_{\omega^{r-1}+1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $k=r-1$. Enumerate the outer $k$ coordinates of every nonzero rational coefficient of $X$, converting each coordinate to a nonnegative integer by subtracting the bound at the corresponding node of the nested name. This conversion preserves lexicographic comparisons: the first differing coordinate of two prefixes has the same bound for both. The least enumerated normalized prefix is therefore the prefix of $v(X)$. In the corresponding nonzero inner rational series the last coordinate is found by a terminating search. Formula \eqref{eq:invrec} now computes the inverse. For the totalized problem add the terminal candidate $\omega^k$ to the enumeration. It is least precisely when $X=0$; otherwise the same procedure applies.
+
+For the reverse reduction, given an enumeration of ordinary prefixes $a=(a_r,\ldots,a_2)\in\N^k$, put a coefficient $1$ at the monomial $t_r^{a_r}\cdots t_2^{a_2}t_1^s$ when prefix $a$ appears at stage $s$. A pause contributes nothing. This specifies a coefficient name computably because a query at inner exponent $s$ requires only the stage-$s$ observation. All bounds may be zero. For a nonempty enumeration the resulting series is nonzero, and Lemma \ref{lem:euler} recovers the desired prefix from its inverse. For the extended ordinal ignore the terminal element in constructing the series. Then $XZ_r(X)$ equals $0$ or $1$, and its full constant coefficient detects which case holds. In the nonzero case apply Lemma \ref{lem:euler}; otherwise output the terminal element. The case $k=0$ uses the empty prefix and the same conventions.
+\end{proof}
+
+The strictness of the ordinal hierarchy will be useful in what follows. Here is a self-contained argument for the particular minimum problems used in this paper.
+\begin{lemma}[Discontinuity level]\label{lem:level}
+For the enumeration presentation, let $D_0(f)$ be the domain of a discrete-valued function $f$ on names, $D_{\xi+1}(f)$ the points of discontinuity of its restriction to $D_\xi(f)$, and $D_\lambda(f)=\bigcap_{\xi<\lambda}D_\xi(f)$ at a limit ordinal. The least stage at which $D_\xi(\Min_\alpha)$ is empty is $\alpha$. Moreover, for such functions the level cannot increase under Weihrauch reduction to another discrete-valued single-valued function.
+\end{lemma}
+\begin{proof}
+Inductively $D_\xi(\Min_\alpha)$ consists precisely of enumerations whose minimum is at least $\xi$. On this restricted domain, seeing $\xi$ certifies the minimum, whereas any finite prefix of an enumeration with larger minimum can be extended by inserting $\xi$. Limit stages follow by intersection. For monotonicity, let $H,K$ be continuous pre- and postprocessors for a reduction $f\LW g$, using canonical discrete output names for $g$. By transfinite induction $D_\xi(f)\subseteq H^{-1}(D_\xi(g))$. At successor stages, continuity of $g$ on its restricted domain at $H(p)$ implies continuity of $f(p)=K(p,g(H(p)))$ on the corresponding restricted domain of $f$. Limit stages are immediate.
+\end{proof}
+Consequently, for the standard presentations here, an initial-segment embedding gives $\Min_\alpha\LW\Min_\beta$ when $\alpha\le\beta$, and the inequality is strict if $\alpha<\beta$. In particular
+\begin{equation}\label{eq:strict}
+ I_r\SW Z_r\SW I_{r+1}.
+\end{equation}
+At rank one, $I_1$ is computable and $Z_1\IW\LPO$ (a zero test on an arbitrary binary stream). At rank two, $I_2\IW\LPO^*$ by the established characterization of ordinary positive minimum selection \cite{PS}.
+
+\section{Parallel information: the cost of defining inversion at zero}
+\begin{theorem}[Parallel laws]\label{thm:parallel}
+For $r\ge1$ and $m\ge1$, under Definition \ref{def:names},
+\begin{align}
+ I_r^*&\IW I_r,\label{eq:parI}\\
+ Z_r^{\times m}&\IW\Min_{\omega^{r-1}\cdot m+1},\label{eq:parZ}\\
+ Z_r^*&\IW I_{r+1}.\label{eq:starZ}
+\end{align}
+\end{theorem}
+\begin{proof}
+Put $\alpha=\omega^k$, $k=r-1$. For the first assertion, if $k=0$ all problems are computable. Otherwise take $m$ independent enumerations of nonempty subsets $S_i\subseteq\N^k$. Choose a computable bijection $\pi_m:\N^m\to\N$ strictly increasing under strict componentwise increases (for example order by sum and then lexicographically). Pack $m$ prefixes into one prefix in $\N^k$ by applying $\pi_m$ coordinatewise across the $m$ tuples. Enumerate the packed Cartesian product $\prod_i S_i$. At the first coordinate the least packed value is achieved only by the least first coordinate of every factor. Conditional on those choices the same holds for each succeeding coordinate. Thus the packed minimum is exactly the packing of the individual minima, which can be decoded. This works uniformly in the finite number $m$.
+
+For \eqref{eq:parZ}, let $S_1,\ldots,S_m$ be nonempty subsets of $\alpha+1$. The ordinals involved have finite Cantor normal forms (including the terminal point $\alpha$). For candidates $x_i\in S_i$, define their natural sum $x_1\mathbin{\#}\cdots\mathbin{\#}x_m$ by adding their coefficients at like powers of $\omega$. The operation is computable and strictly increasing in each argument. Its values lie at or below $\alpha m$. Enumerate these sums over the Cartesian product. Their least value is the natural sum of the individual minima. Given that value, search the original enumerations for any tuple attaining it. Strict monotonicity ensures that every coordinate of such a tuple is a minimum. This proves the upper bound by $\Min_{\alpha m+1}$.
+
+Conversely, split an enumeration below $\alpha m+1$ into its $m$ blocks of type $\alpha$, ignoring the possible final element $\alpha m$. Send each block to a copy of $\Min_{\alpha+1}$, appending the terminal candidate $\alpha$ even if the block is empty. Locate the first nonempty block from the answers and recover its minimum. If none is nonempty, the input's nonemptiness promise implies that $\alpha m$ was the minimum. This proves the lower bound.
+
+The finite-batch upper bound \eqref{eq:starZ} follows since $\alpha m+1<\alpha\omega=\omega^{k+1}$ for every finite $m$. For the reverse bound take a nonempty enumeration below $\omega^{k+1}$. Its first observed member lies in some block $b$ of type $\alpha$. The minimum lies in blocks $0,\ldots,b$. Solve these $b+1$ extended minimum problems in parallel, as above. The resulting least element is the desired minimum. Apply Theorem \ref{thm:inverse} to finish.
+\end{proof}
+
+Equation \eqref{eq:starZ} is a precise form of a zero-totalization law. Totalizing at zero increases the degree by a successor; closing under finite independent use of that totalization raises the rank. Neither operation adds an element to the underlying field. Their effect is entirely on the information required by the interface.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problem & Rank-two example & General degree representative\\
+\midrule
+Partial inversion & $\Min_\omega$ & $\Min_{\omega^{r-1}}$\\
+Totalized inversion & $\Min_{\omega+1}$ & $\Min_{\omega^{r-1}+1}$\\
+$m$ totalized inversions & $\Min_{\omega m+1}$ & $\Min_{\omega^{r-1}m+1}$\\
+Arbitrary finite totalized batch & $\Min_{\omega^2}$ & $\Min_{\omega^r}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Sequential information and noncommutativity}
+\begin{theorem}[Ordinal multiplication law]\label{thm:seq}
+For nonempty computably presented well-orders with their effective lexicographic product presentation,
+\begin{equation}\label{eq:seq}
+ \Min_\alpha\star\Min_\beta\IW\Min_{\alpha\beta}.
+\end{equation}
+Here the product has $\beta$ blocks of type $\alpha$, so its first coordinate is in $\beta$.
+\end{theorem}
+\begin{proof}
+Given a positive enumeration of a nonempty set of pairs $(b,a)$, first minimize the enumeration of first coordinates using $\Min_\beta$. Filter the original enumeration to pairs whose first coordinate is the resulting $b_*$. Apply $\Min_\alpha$ to their second coordinates, obtaining $a_*$. This solves the product minimum by two successive calls in the required order.
+
+For the converse it suffices to simulate an arbitrary two-call computation with original input available throughout. The first call minimizes a nonempty enumeration in $\beta$; for every candidate $b$ ever observed, dovetail the proposed second-stage computation on the original input and the provisional answer $b$. Enumerate $(b,a)$ whenever that computation produces a valid candidate $a$ in $\alpha$. For incorrect first-stage candidates the computation may be partial or generate invalid symbols, which can be ignored; valid provisional pairs with a wrong first coordinate are all greater than every pair with the correct first coordinate. For the true first-stage minimum $b_*$ the second-stage procedure is defined and produces a nonempty valid enumeration. Hence the least generated pair is precisely $(b_*,a_*)$, the correct two answers. One call to $\Min_{\alpha\beta}$ suffices, after which any computable final processing is allowed. The argument uses the standard compositional product characterization in \cite{BP} and canonical discrete names of the oracle answers.
+\end{proof}
+\begin{corollary}[Rank and dependency depth]\label{cor:rank}
+For all $r,s,d\ge1$,
+\[
+ I_r\star I_s\IW I_{r+s-1},\qquad I_r^{\star d}\IW I_{1+d(r-1)}.
+\]
+In contrast to finite independent inversion, sequential information feedback can increase the degree even when each individual problem has fixed rank.
+\end{corollary}
+\begin{proof}
+For finite nonnegative integers $a,b$, ordinal multiplication satisfies $\omega^a\omega^b=\omega^{a+b}$. Apply Theorems \ref{thm:inverse} and \ref{thm:seq} and iterate.
+\end{proof}
+\begin{corollary}[Noncommuting information costs]\label{cor:noncommute}
+\[
+ Z_2\star I_2\IW\Min_{\omega^2}
+ \SW\Min_{\omega^2+\omega}\IW I_2\star Z_2.
+\]
+More generally, for $r\ge2$ and $k=r-1$, $d$ successive totalized inversions have degree $\Min_{(\omega^k+1)^d}$, where the ordinal is
+\[
+ (\omega^k+1)^d=\omega^{kd}+\omega^{k(d-1)}+\cdots+\omega^k+1.
+\]
+\end{corollary}
+\begin{proof}
+Use $(\omega+1)\omega=\omega^2$ and $\omega(\omega+1)=\omega^2+\omega$, with strictness by Lemma \ref{lem:level}. The power formula follows by induction using $\alpha(\beta+\gamma)=\alpha\beta+\alpha\gamma$.
+\end{proof}
+
+These laws describe oracle use with feedback. They do not assert that a fixed expression with nested inversions has the same cost as an arbitrary composition of oracle problems. In fact, any finite differential-rational expression, with all original inverse arguments promised nonzero, can be written symbolically as $P/Q$ for differential polynomials $P,Q$, with $Q\ne0$. The rules for differentiating a quotient preserve this form. Hence one inversion suffices for that restricted expression class, regardless of nesting depth. Extracting a discrete observation and using it to generate a new query is a different computational operation.
+
+\section{Nonlinear decisions: the limits of a single ordinal level}
+A full inverse produces a series name; a solvability decision produces a bit. The latter distinction matters even when their ordinal discontinuity levels coincide.
+\begin{definition}[Colored minimum]
+For $\alpha=\omega^k$, $\Col_\alpha$ takes an enumeration of a nonempty collection of labeled pairs $(a,c)$ with $a<\alpha$ and $c\in\{0,1\}$. Each $a$ has at most one color, and repetitions are allowed. Return the color of the least enumerated $a$. Its empty-allowed variant $\Col_{\alpha+1}^{(1)}$ returns $1$ on the empty enumeration, or the color of the least ordinary prefix otherwise. Equivalently a terminal point with fixed color $1$ is always available.
+\end{definition}
+Let $\Pow_{r,q}$ decide whether $X\in K_r$ is a $q$th power in $K_r$, for a fixed integer $q\ge2$. Write $\Pow_{r,q}^{\times}$ for its restriction to nonzero $X$.
+\begin{lemma}[Power criterion]\label{lem:power}
+For $X\ne0$, $X$ is a $q$th power if and only if every coordinate of $v(X)$ is divisible by $q$ and $\lc(X)$ is a $q$th power in $\Q$.
+\end{lemma}
+\begin{proof}
+Necessity follows from valuation and leading-coefficient multiplicativity. For sufficiency write $X=t_r^m a(1+U)$ with $v_{t_r}(U)>0$. Divide the monomial exponent by $q$, take a root of $a$ inductively, and take the formal binomial series $(1+U)^{1/q}$ in the outer power-series ring, which is well-defined coefficientwise. The base case is the rational root of the leading coefficient. This argument avoids any assumption that an inner-scale gain is cofinal in the full valuation group.
+\end{proof}
+\begin{theorem}[Power-decision classification]\label{thm:power}
+For every $r\ge1$, $q\ge2$ and $\alpha=\omega^{r-1}$,
+\[
+ \Pow_{r,q}^{\times}\IW\Col_\alpha,
+ \qquad \Pow_{r,q}\IW\Col_{\alpha+1}^{(1)}.
+\]
+For $r\ge2$,
+\begin{equation}\label{eq:powerstrict}
+ \Pow_{r,q}^{\times}\SW I_r,
+ \qquad \Pow_{r,q}\SW Z_r,
+ \qquad \Pow_{r,q}\ \text{and }I_r\text{ are incomparable}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For the upper reductions enumerate nonzero inner series indexed by normalized outer prefixes as in Theorem \ref{thm:inverse}. For each such prefix a finite inner coefficient search finds its leading exponent and rational coefficient; this permits labeling the prefix by the power criterion of Lemma \ref{lem:power} applied to the full associated exponent vector (using actual, not normalized, coordinates). Dovetail all such searches. Each prefix receives a uniquely determined color. The least prefix therefore gives the correct answer, with the empty case returning $1$ because zero is a power.
+
+For the reverse reductions, encode a labeled prefix $a$ appearing at stage $s$ into a monomial with outer exponents $qa$ and inner exponent $qs$, giving it coefficient $1$ for color $1$ and $2$ for color $0$. The coefficient names are computable, and all exponents are divisible by $q$. The leading rational coefficient is a $q$th power exactly when the least prefix has color $1$, since $2$ is not a rational $q$th power. Empty enumeration gives zero.
+
+For the strictness claims, the colored-minimum levels are $\alpha$ and $\alpha+1$ respectively. The proof is the same restricted-domain induction as Lemma \ref{lem:level}: if the minimum exceeds $\xi$, append $\xi$ with the opposite color; if it equals $\xi$, a finite observation settles the color on the restricted domain. Thus $\Pow_{r,q}$ cannot reduce to $I_r$.
+
+Conversely, no single-valued problem with only two possible discrete outputs can compute $\Min_\gamma$ for a well-order containing a descending chain of three distinct elements. Suppose a reduction exists. Start with an enumeration constantly giving the largest of three elements. The oracle answer is some bit, and the postprocessor must return the largest element after a finite prefix. Extend that prefix by enumerating the middle element forever. Its oracle answer must be the other bit, since the first bit would force the previous answer. The postprocessor now settles the middle answer after another finite prefix. Extend this by enumerating the smallest element forever. Neither bit can produce the new required answer, a contradiction. For $r\ge2$, both $\alpha$ and $\alpha+1$ have such a chain. The upper reductions to the corresponding ordinary minimum problems follow by reading the color at the returned prefix. This proves \eqref{eq:powerstrict}.
+\end{proof}
+
+For $r=1$ the nonzero power decision is computable, while the unrestricted power decision is equivalent to $\LPO$. Theorem \ref{thm:power} shows why ordinal levels alone are not a complete description of the information required by arbitrary mathematical queries. In particular a binary query can be strictly weaker than a minimum selector at the same level, and an ordinal-larger binary query can be incomparable with a smaller minimum selector. The output interface is an essential part of the problem.
+
+\section{Linear differential equations}
+We use Definition \ref{def:names}, including independently supplied, possibly loose lower bounds at each coefficient node. Fix nonzero $q_j\in K_1$ ($2\le j\le r$) with pole orders $p_j=-v_1(q_j)$ satisfying $2\le p_2<\cdots<p_r$. Define
+\begin{equation}\label{eq:der}
+ D=\partial_{t_1}+\sum_{j=2}^r q_j E_j,\qquad E_j=t_j\partial_{t_j}.
+\end{equation}
+This includes $q_j=t_1^{-j}$. The empty sum at rank one is understood. The derivation is computable uniformly in the supplied names of the $q_j$, and preserves all outer exponents. At outer exponent vector $k=(k_r,\ldots,k_2)$ it acts on the inner coefficient by $\partial_{t_1}+\sum k_jq_j$. For $k\ne0$ the unique highest pole lowers the leading exponent by at least two, whereas differentiation lowers it by at most one. Thus the kernel on this mode is zero; at $k=0$ it is $\Q$. Consequently the constant field is $\Q$.
+
+The hypotheses cannot simply be omitted. At rank two with $q_2=t_1^{-1}$, the element $t_2/t_1$ is constant; at rank three with $q_2=q_3=t_1^{-2}$, $t_2/t_3$ is constant. In either case the integer powers give infinitely many independent homogeneous solutions of $D X=0$ over $\Q$.
+
+The input to $\Solve_r$ is a finite list $(a_0,\ldots,a_N)$ promised not all zero, representing $L=\sum_i a_i D^i$, and a forcing $A\in K_r$. The actual order is $n=\max\{i:a_i\ne0\}$, not necessarily $N$ and not a required output. Return consistency and, if consistent, a particular solution and a finite independent homogeneous basis as coefficient names.
+
+\begin{lemma}[Common certificate]\label{lem:certificate}
+One call to $I_r$ supplies the least outer exponent prefix $\ell$ of the coefficient list. At each leading outer reduction the remaining prefix is inherited.
+\end{lemma}
+\begin{proof}
+$S=\sum_i a_i^2\ne0$ satisfies $v(S)=2\min_{a_i\ne0}v(a_i)$ by positivity of rational leading squares. From $S^{-1}$ recover $v(S)$ by Lemma \ref{lem:euler}: the all-zero coefficient of $E_j(S)S^{-1}$ is $v_j(S)$. This is not the differential residue below. Divide by two and discard the inner coordinate. At rank one no call is necessary.
+
+At rank $s\ge2$, with first prefix coordinate $m$ and $b_i=[t_s^m]a_i$, the diagonal at exponent $j$ is $L_j=\sum_i b_i(D_{s-1}+jq_s)^i$. Translation $T\mapsto T+jq_s$ is an automorphism of the Ore ring $K_{s-1}[T;D_{s-1}]$: its relation $Tf=fT+D_{s-1}f$ for every $f\in K_{s-1}$ is preserved because $jq_s$ commutes with $f$. The induced coefficient-list transformation is unit triangular, invertible by negative translation, and has matrix entries in $K_1$ (which is closed under $D_{s-1}$). It therefore preserves the first nonzero vector at every remaining outer prefix, even if individual entries cancel. No lower-rank zero test is needed.
+
+The certificate problem itself has degree $I_r$, even on lists representing operators $aD^n$ of any fixed positive order $n$. Given $a\ne0$, its certificate for this list identifies the first nonzero rank-one coefficient of $a$. Search that coefficient from its supplied lower bound to determine its least inner exponent. The resulting full valuation and the ordinary nested inversion recurrence compute $a^{-1}$, proving the reverse reduction. At rank one the prefix is empty and inversion is computable.
+\end{proof}
+
+\begin{theorem}[Index and scale--order separation]\label{thm:linear}
+For the derivation \eqref{eq:der} and every nonzero $L$ of actual order $n$,
+\begin{equation}\label{eq:index}
+ \dim_{\Q}\ker L=\dim_{\Q}\operatorname{coker}L\le n.
+\end{equation}
+Moreover $\Solve_r\IW I_r$. With the common prefix, the classifier is computable, uniformly in the promised $q_j$.
+\end{theorem}
+\begin{proof}
+We construct effective $\Q$-linear maps $K,C,S_0,R$ with $K:\Q^e\to K_s$ injecting onto $\ker L$, $C:K_s\to\Q^e$ onto with kernel $\operatorname{im}L$, $CS_0=1$ and $LR=1-S_0C$. At rank one put $\mu=\min_{a_i\ne0}(v_1(a_i)-i)$. One witnessed rational coefficient and a finite search from the supplied bounds suffice to compute $\mu$. The leading diagonal on $t_1^h$ is
+\[
+ P(h)=\sum_i[t_1^{\mu+i}]a_i\,(h)_i,
+\]
+where $(h)_i$ is the falling factorial. Distinct degrees imply $P\ne0$. Its integer roots are effectively finite (a polynomial root bound followed by exact evaluation). Each nonzero scalar diagonal has rational inverse; a zero diagonal has $K=C=S_0=1$, $R=0$ on its coefficient space $\Q$. The splitting argument below handles their coupling.
+
+At rank $s\ge2$ use the prefix and diagonal $L_j$ from Lemma \ref{lem:certificate}. Let $c_i$ be the rank-one coefficients of $b_i$ at their common remaining prefix, and set $\nu=\min_{c_i\ne0}(v_1(c_i)-p_si)$. Again a witnessed leaf and finite search compute $\nu$. The polynomial
+\[
+ P_s(J)=\sum_i[t_1^{\nu+p_si}]c_i\,(J\lc(q_s))^i
+\]
+is nonzero. For $j\ne0$ at any lower outer mode $k$, the operator $T=\partial_{t_1}+jq_s+\sum_{2\le i<s}k_iq_i$ has leading multiplication $j\lc(q_s)t_1^{-p_s}$; its remainder lowers valuation by at most $p_s-1$. Iterating these valuation bounds gives the leading coefficient $P_s(j)$ of $\sum c_iT^i(t_1^h)$ at exponent $h+\nu$. The finite candidate set $J_s=\{0\}\cup\{j\in\Z:P_s(j)=0\}$ is computable by a rational polynomial root bound and exact evaluation. Fix $j\notin J_s$. At every lower outer mode the innermost diagonal has the same shift $\nu$ and nonzero leading scalar $P_s(j)$, independent of the inner exponent and the lower modes. It is bijective by ascending rational coefficient recurrence from the local forcing bound minus $\nu$. Induct through the remaining outer variables: at each inherited prefix coordinate $m'$, solve consecutively from the local forcing bound minus $m'$, using the already constructed lower-rank generic inverses on the diagonals. The finite predecessor sums use only arithmetic, differentiation and supplied local support bounds, not zero tests for series-valued coefficients. This proves bijectivity and a computable inverse on nested names. No commutative binomial expansion of differential operators is used. For each of the finitely many candidate $j$, apply the certified rank-$(s-1)$ solver to the translated list, with the remaining prefix inherited by Lemma \ref{lem:certificate}, obtaining the four maps without another oracle call.
+
+\emph{Effective triangular splitting.} At any stage write the coefficient equations
+\begin{equation}\label{eq:outerrec}
+ L_j x_j=A_{j+m}-\sum_{i<j}T_{ji}x_i.
+\end{equation}
+At rank one replace $m$ by $\mu$ and take scalar diagonals. Begin at the smaller of the shifted forcing bound and the least candidate exceptional index (omit the latter if none). Every solution vanishes earlier: a first earlier nonzero coefficient would face an invertible diagonal and zero forcing. With the four diagonal maps (subscript $j$), set
+\[
+ y_j=A_{j+m}-\sum_{i<j}T_{ji}x_i,\quad
+ x_j=R_j y_j+K_j z_j,\quad h_j=C_j y_j.
+\]
+For generic $j$ the parameter and defect spaces have dimension zero. This provisional recursion is defined for all parameters, with residual $A-Lx$ equal at each slot to $S_{0,j}h_j$. Stack the finite defects as $h=h_0(A)-Mz$, where $M$ is a rational $d\times d$ matrix, $d$ the sum of the diagonal kernel dimensions. Compute $M$ by zero forcing and unit parameters. Every genuine solution occurs uniquely in this recursion (induct on the coefficient index); consistency is precisely $Mz=h_0(A)$.
+
+The map $h_0$ is onto: for any target defects $w$, take zero parameters and zero forcing at generic positions, and successively choose exceptional forcing $A_{j+m}=\sum_{i<j}T_{ji}x_i+S_{0,j}w_j$. This constructs a linear section $B$ of $h_0$ with finite support in the current outer variable. Put $e=d-\operatorname{rank}M$, choose a rational quotient map $Q_0:\Q^d\to\Q^e$ with kernel $\operatorname{im}M$, a section $J_0$ of $Q_0$, and a linear section $U$ of $M$ on its image. Then $C=Q_0h_0$, $S_0=BJ_0$, and $R(A)$ is the provisional recursion for forcing $A-S_0C(A)$ and parameters $U h_0(A-S_0C(A))$. These satisfy $CS_0=1$ and $LR=1-S_0C$. A basis map $K$ comes from zero forcing and a rational basis of $\ker M$. Hence both dimensions are $e$ and the induction closes.
+
+All sums in \eqref{eq:outerrec} are finite at a requested coefficient. More explicitly, each $T_{ji}$ is a finite differential sum formed from $[t_s^{j+m-i}]a_l$ and $D_{s-1}+iq_s$. At a node, a requested child name or rational leaf is generated by finitely many predecessor operations from the local starting index; inverses and exceptional splitting maps descend in rank. Local bounds for the child follow from the bounds for these finitely many terms and the lower-rank maps. At rank one each coefficient requires only finitely many earlier scalar coefficients. Induction on rank and finite distance from the local start therefore proves termination, without a uniform rectangular precision bound. Compatibility computations stop at the last exceptional index at their rank. Affine parameter dependence is stored by separate constant and unit-parameter names; at each node the minimum of their finitely many local bounds is valid. No global bound across infinitely many outer indices is assumed: $\sum_{j\ge0}t_2^jt_1^{-j^2}$ is a valid counterexample. Loose start bounds do not alter the maps, since the extra earlier steps precede both the forcing support and all candidate exceptions, and therefore have zero solution. Rational elimination and the recursive names therefore need no further inversion oracle.
+
+The Wronskian criterion in characteristic zero bounds the kernel dimension by $n$: dividing a putative independent family by its first nonzero member and applying Leibniz row operations reduces a vanishing Wronskian to a smaller one on derivatives of the ratios. Induction then yields a dependence over the constant field $\Q$. But the highest derivative row of the Wronskian of $n+1$ solutions of $L$ is a combination of earlier rows. Thus $e\le n$. The bound is attained by $D^n$, with independent solutions $1,t_1,\ldots,t_1^{n-1}$.
+
+Lemma \ref{lem:certificate} supplies the only oracle call in the upper reduction. Conversely the order-zero equation $aX=1$ recovers $I_r(a)$ for $a\ne0$. For each fixed computably named nonzero $L$ and admissible computably named derivation, the finite certificate can be hard-coded, so the forcing-only classifier is computable, nonuniformly in those fixed data. For fixed noncomputable coefficient or derivation names the same argument gives computability relative to those names, not unconditional computability. To obtain a homogeneous basis even when an original forcing is inconsistent, use the splitting construction above (or call the classifier with forcing zero). This theorem does not assert that an executable finite-support implementation already accepts arbitrary coefficient streams.
+\end{proof}
+
+\begin{corollary}[Fixed positive order]
+For fixed $n\ge1$, solving $(D^n+b)X=1$ on the promise of bijectivity has degree $I_r$, even with monic operator and fixed forcing.
+\end{corollary}
+\begin{proof}
+The theorem gives the upper reduction. From $a\ne0$ find a witnessed rational leaf at outer exponent $j_0$. Put $t=t_r$, $N=j_0+n+1$ at rank one and $N=j_0+1$ otherwise, and $b=t^{-N}a$. Its outer valuation $m$ satisfies $m<-n$ at rank one and $m<0$ otherwise. The operator $b^{-1}D^n$ raises outer valuation by at least one, so its signed Neumann series establishes bijectivity of $D^n+b$. The unique solution has valuation $-m$, hence $v_{\rm outer}(D^nX)\ge1$ (with the usual convention for zero). From $bX=1-D^nX$ recover
+\[
+ a^{-1}=t^{-N}X\sum_{k\ge0}(D^nX)^k.
+\]
+The proved bound $1$ permits computable finite outer convolutions even for loose names. Neither $b^{-1}$ nor $a^{-1}$ is needed to construct the query.
+
+The thresholds are sharp as uniform guarantees: at rank one $b=-(h)_n t^{-n}$ for any negative integer $h$ kills $t^h$ under $D^n+b$; at higher rank $b=-t_r^{-1}D^n(t_r)$ is nonzero of outer valuation zero and kills $t_r$. Nonvanishing follows from highest-pole dominance.
+\end{proof}
+
+\subsection{Residue duality and a sparse solvability query}
+Let $\Res(X)$ extract the rational coefficient at outer vector zero and inner exponent $-1$, unlike the all-zero coefficient used in the certificate. Then $\Res(DX)=0$. The pairing $\Res(XY)$ is nondegenerate by monomial shifts of a nonzero coefficient. The nonzero adjoint $L^\dagger=\sum_i(-D)^i\circ a_i$ satisfies $\Res((LX)Y)=\Res(XL^\dagger Y)$ by the product rule. Its kernel injects into the algebraic dual of $\operatorname{coker}L$, and the kernel of $L$ injects into the dual of $\operatorname{coker}L^\dagger$. Index zero for both operators makes these injections isomorphisms. Thus
+\begin{equation}\label{eq:fredholm}
+ LX=A\text{ is solvable}\iff \Res(AY)=0\quad\text{for every }Y\in\ker L^\dagger.
+\end{equation}
+For rank two with $t=t_1,u=t_2,q_2=t^{-2}$, the self-adjoint $D^2-t^{-4}$ has independent solutions $tu,t/u$, saturating the order bound. The conditions are $[u^{-1}t^{-2}]A=0$ and $[u^1t^{-2}]A=0$. This fixed sparse query does not require the full uniform solver. These claims concern formal series and algebraic duality, not analytic convergence or continuous duals.
+
+Classical differential index results and indicial-polynomial methods provide relevant precedents (Loday-Richaud--Pourcin, \href{https://doi.org/10.5802/aif.1604}{1997}; Abramov, \href{https://doi.org/10.31857/S0044466924090067}{2024}). Our claim is the specified coefficient-name uniform oracle bound, not novelty of index theory itself; priority remains unestablished.
+
+\section{Discussion and open problems}
+The results isolate two effects that are easy to conflate. Increasing infinitesimal rank increases the complexity of acquiring a leading-scale certificate. Totalizing inversion at zero adds a terminal candidate for an otherwise open-ended search. Their interactions produce the exact laws in Theorems \ref{thm:parallel} and \ref{thm:seq}. Nonlinear existence decisions illustrate a separate effect of restricting the output to a bit. The common-certificate argument of Theorem \ref{thm:linear} in turn shows that high differential order need not increase noncomputable complexity for the specified tower.
+
+Several problems remain. First, it is natural to classify more general polynomial equation solvers over $K_r$, separating existence, root extraction, all-root output, and the effect of supplying nonzero discriminants. Fixed-power decisions show that the result need not be a minimum-selector degree. Second, one may seek effective conditions on other derivations or more general valued differential fields under which the common-certificate theorem and index-zero property persist. Third, a useful implementation would maintain lower support bounds and leading certificates separately, preserve dependencies between exact expressions, and permit multiple verified names of the same element. Its operations would explicitly report a missing certificate rather than treat an unresolved coefficient series as zero. Finally, one may investigate the ordinal cost of countably infinite or transfinite feedback, not merely finite rank and finite batches.
+
+The lemniscate is a notation for the ordinary inverse, not a device for deciding undecidable propositions without an oracle. The meaning of the degree depends on Definition \ref{def:names}. In particular furnishing a leading term makes inversion computable at every finite rank; requiring certified addition can then move the information problem to cancellation. All strictness results concern uniform problems and discrete information obtained from names. They should not be interpreted as cardinality equalities, physical infinitesimals, or lower bounds on time complexity.
+
+\paragraph{Draft status.} This manuscript is a research draft with proposed theorems and proofs, developed from an AI-assisted inverse-additive arithmetic investigation. Its proofs require independent mathematical review; no originality priority, peer review, formal proof-assistant verification, or submission is claimed. The literature cited establishes the adjacent frameworks and specific known benchmark results. A targeted literature comparison, particularly with ordinal mind-change hierarchies and formal differential algebra, should precede any claim of novelty or publication. Authorship, affiliations and disclosure wording are intentionally left for the eventual authors to confirm.
+
+\begin{thebibliography}{9}
+\bibitem{BGP} V. Brattka, G. Gherardi and A. Pauly, Weihrauch complexity in computable analysis, in V. Brattka and P. Hertling (eds.), \emph{Handbook of Computability and Complexity in Analysis}, Springer, 2021, pp. 367--417. \href{https://doi.org/10.1007/978-3-030-59234-9_11}{doi:10.1007/978-3-030-59234-9\_11}.
+\bibitem{BP} V. Brattka and A. Pauly, On the algebraic structure of Weihrauch degrees, \emph{Logical Methods in Computer Science} 14(4), 2018. \href{https://doi.org/10.23638/LMCS-14(4:4)2018}{doi:10.23638/LMCS-14(4:4)2018}.
+\bibitem{PS} A. Pauly and F. Steinberg, Comparing representations for function spaces in computable analysis, \emph{Theory of Computing Systems} 62 (2018), 557--582. \href{https://doi.org/10.1007/s00224-016-9745-6}{doi:10.1007/s00224-016-9745-6}.
+\bibitem{vdH} J. van der Hoeven, On the complexity of multivariate polynomial division, in I. S. Kotsireas and E. Mart\'inez-Moro (eds.), \emph{Applications of Computer Algebra}, Springer Proceedings in Mathematics \& Statistics 198, 2017. \href{https://doi.org/10.1007/978-3-319-56932-1_28}{doi:10.1007/978-3-319-56932-1\_28}. See also the \href{https://www.texmacs.org/joris/sparsered/sparsered-aca.html}{author's online version}, Section 3.2.
+\bibitem{ADH} M. Aschenbrenner, L. van den Dries and J. van der Hoeven, \emph{Asymptotic Differential Algebra and Model Theory of Transseries}, Annals of Mathematics Studies, Princeton University Press, 2017. \href{https://doi.org/10.23943/princeton/9780691175423.001.0001}{doi:10.23943/princeton/9780691175423.001.0001}.
+\end{thebibliography}
+\end{document}
