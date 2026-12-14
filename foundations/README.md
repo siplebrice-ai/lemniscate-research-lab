@@ -16,3 +16,5 @@ Definitions, algebraic structures and computational complexity.
 - [LRA-004 — Differential manuscript audit](2026-12-14-LRA-004-differential-manuscript-audit.md): independently audited hypotheses, splitting, sharp thresholds and counterexamples.
 
 - [LRA-020 — Variable-rank ordinal minima and order asymmetry](2026-12-14-LRA-020-variable-rank-order-asymmetry.md): independent internal audit of the variable-rank bounded-depth theorem, exact product coding and noncommutativity.
+
+- [LRA-021 — Differential metadata](2026-12-14-LRA-021-differential-metadata.md): actual order, basis information, finite-answer nullity candidate and evaluable compatibility maps.
