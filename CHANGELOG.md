@@ -54,3 +54,10 @@
 - Prior source preserved; no external review or novelty claim.
 
 - 2026-12-14: Added LRA-024 general consistency audit, LRA-022 cyclotomic bridge, LRA-021 exact coefficient readout candidate, and LRA-017 rank-two solver design. Preserved manuscript and previous evidence classifications.
+
+## 2026-12-14 — Version 1.1 and finite-label separation
+- LRA-004: versioned manuscript §7 clarification, exact checksum and label preservation verified; prior draft retained.
+- LRA-026: finite labelled minimum proof candidate, including correction of a provisional cross-rank comparison.
+- LRA-022: marked quotient relative homology and ordinary universal-cover cohomological limitation; mixed stabilization still open.
+- LRA-017b: fourth/fifth order factorwise regression source and shifted indicial-hole correction; worker-reported runs distinguished from independent execution.
+- No originality or external peer-review claims.
