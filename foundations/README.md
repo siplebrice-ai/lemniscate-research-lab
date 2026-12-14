@@ -6,3 +6,6 @@ Definitions, algebraic structures and computational complexity.
 
 - [LRA-011 — Finite parallel root degrees](2026-12-14-LRA-011-finite-parallel-roots.md): interleaving, first-order classification and mixed-product identification.
 - [LRA-009 — Split triangular differential solver](2026-12-14-LRA-009-split-differential-solver.md): effective splitting lemma, rank-two example and higher-rank proof candidate.
+
+- [LRA-009 — Final certificate audit and rank-one correction](2026-12-14-LRA-009-certificate-audit-and-correction.md): independently audited support argument and repaired fixed-order reduction.
+- [LRA-014/016 — Finite product audit and countable parallelization](2026-12-14-LRA-014-audit-and-countable-parallelization.md): independently checked finite classification and countable limit degree.
