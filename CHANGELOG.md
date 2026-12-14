@@ -13,3 +13,9 @@
 - LRA-011: deposited finite-product hierarchy and exact first-order parts; derived full mixed-product equivalence and consecutive ordinal-minimum bounds. Further independent review requested.
 - LRA-009: deposited effective triangular splitting lemma and resonance example; higher-rank application remains subject to representation audit.
 - No external refereeing or originality claim.
+
+## 2026-12-14 — independent audits and extensions
+- LRA-009: final internal certificate audit, rank-one counterexample and corrected shift.
+- LRA-014: independent finite-product audit; LRA-016: elementary countable parallelization equivalence to lim.
+- LRA-012/015: deposited the continuous p=5/A5 obstruction proof candidate after independent internal reconstruction and primary-source checks.
+- Prior notes retained; all results remain unrefereed and originality unestablished.
