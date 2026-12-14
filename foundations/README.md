@@ -3,3 +3,6 @@
 Definitions, algebraic structures and computational complexity.
 
 - [Zero-inclusive roots in nested Laurent fields: a window-minimum degree (LRA-006)](2026-12-14-LRA-006-window-minimum-roots.md) — 2026-12-14.
+
+- [LRA-011 — Finite parallel root degrees](2026-12-14-LRA-011-finite-parallel-roots.md): interleaving, first-order classification and mixed-product identification.
+- [LRA-009 — Split triangular differential solver](2026-12-14-LRA-009-split-differential-solver.md): effective splitting lemma, rank-two example and higher-rank proof candidate.
