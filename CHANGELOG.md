@@ -46,3 +46,9 @@
 - LRA-021: independent internal nullity audit, including nonrectangular support and fixed-order compiler.
 - LRA-022: same-reflection sine obstruction, identification with established circular-unit signatures, independently reproduced rank statistics and Python fixture. Mixed scalar cases remain open.
 - Previous notes and manuscript preserved; no originality or external review claim.
+
+## 2026-12-14 — zero boundary, conductor separation and metadata supplement
+- Independently audited fixed-power zero-allowed consistency and its incomparability with totalized inversion (LRA-023); arbitrary coefficient list extension is a candidate (LRA-024).
+- Added conductor-separated cosine obstruction and power-of-three classification conditional on the Euler lemma; independent finite rank verification (LRA-022).
+- Added a versioned nonzero differential metadata supplement; maximal known-defect extension awaits separate audit (LRA-004/021).
+- Prior source preserved; no external review or novelty claim.
