@@ -69,6 +69,8 @@ If \(W_r\le_{\rm W}M_\alpha\), the all-blank input must lead to an emitted query
 
 ## Finite products
 
+Write W=W_r=W_alpha and M=M_alpha, with alpha=omega^(r-1), k=r-1. All unmarked reductions in this section are ordinary Weihrauch reductions.
+
 ### Statements
 
 For every fixed positive integer \(n\),
@@ -117,7 +119,7 @@ Then, in ordinary Weihrauch reducibility,
 
 M_alpha < overline(M_alpha) < K_alpha <= W_alpha < TM_alpha == M_(alpha+1).
 
-The K-to-W inequality is a strong equivalence at k=1 and strict at k>=2. Each displayed forward reduction before TM is strong. In particular promised zero-inclusive Laurent dth-root extraction at rank k+1 (exact rational leaves, supplied possibly loose local support bounds, d>=2) is not equivalent to either completion or continuation. Strong arithmetic equivalence is not claimed.
+The K-to-W inequality is a strong equivalence at k=1 and strict at k>=2. Each displayed forward reduction before TM is strong. In particular promised zero-inclusive Laurent dth-root extraction at rank k+1 (exact rational leaves, supplied possibly loose local support bounds, d>=2) is not equivalent to either completion or continuation. The strong arithmetic separation was proved above; ordinary equivalence is not strong equivalence.
 
 ### Upper reductions
 Lift input and decode the first retained answer symbol for M <=_sW overline(M). To compute the latter with K, filter input padding into blanks, decoding retained events; if the decoded name is valid and nonempty, K supplies its unique one. Emit padding until finding that one, then lift its code to a valid discrete name. If invalid or empty, any completed output is admissible. For K <=_sW W, compute bit a by asking the window through the first coordinate of a: its value equals a precisely when a is the global minimum. For k=1, to compute window N from K inspect the finitely many bits corresponding to 0,...,N. W <=_sW M_(alpha+1) follows by adjoining a terminal sentinel; all windows are determined by the minimum or sentinel.
