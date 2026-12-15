@@ -1,0 +1,24 @@
+# Compact symmetry and natural normalization
+2026-12-15 | LRA-034a-K | Companion to [P2 v0.4](2026-12-15-LRA-034-natural-fractional-inversion-v0.4.md).
+Evidence: independently reconstructed internal proof, conditional on the P2 triangular normalization lemma. No external refereeing or priority claim.
+
+Let E be a reduced contravariant finite-dimensional real linear functor on finite pointed grids, E0 its collision-zero counterpart, and Phi:E->E0 the natural odd positively homogeneous PL normalization from P2, triangular in the canonical support coordinates with identity diagonal. Suppose a compact Hausdorff group G acts continuously by natural linear automorphisms on E, with induced support action on E0. These actions commute with all support projections and are block diagonal with the same representation on corresponding coordinates.
+
+## Compact averaging
+Write rho and rho0 for these actions and let mu be normalized Haar measure. Define objectwise
+```
+Psi(x) = integral_G rho0(g)^(-1) Phi(rho(g)x) dmu(g).
+```
+If Phi_B(x)=x_B+f_B(x_proper), then Psi_B=x_B+F_B(x_proper), with F_B the averaged correction. The diagonal is unchanged. Invert recursively by support size: x_B=y_B-F_B(x_proper). Thus this average is a homeomorphism for the specific triangular reason, not because averages of homeomorphisms are generally invertible. Naturality follows by commuting the linear pullbacks through the integral; equivariance follows by right-invariance under the substitution k=gh. Oddness and positive homogeneity are preserved.
+
+On each fixed object compactness gives finite operator norm bounds on rho and its inverse. Consequently each F_B is Lipschitz; recursively the inverse coordinates are Lipschitz as well. With invariant Euclidean norms the forward Lip(Psi) is at most Lip(Phi). No uniform bound across objects or preservation of inverse optimality is asserted. Any additional finite symmetries must belong to the jointly compact acting group (commuting actions suffice).
+
+## Explicit boundary example
+Let V=R^2 with standard SO(2) rotation and E(n)=V indexed by all unordered pairs i<=j of nonanchor labels. The diagonal entries are singleton coordinates a_i, and the distinct pairs have coordinates z_ij. A pointed pullback returns zero on an anchor hit; an ordinary fold takes z_ij to the diagonal of the common image. In E0 that folded pair coordinate is zero.
+
+Define f(a,b)=(||b||^2 a+||a||^2 b)/(||a||^2+||b||^2), with f(0,0)=0. It is symmetric, odd, homogeneous, orthogonally equivariant and satisfies f(a,0)=0 and f(a,a)=a. The shear fixing a_i and subtracting f(a_i,a_j) from z_ij, with inverse adding it, is a natural normalization by the anchor, injective and fold cases. For r=sqrt(||a||^2+||b||^2)>0 put w=||b||^2/r^2, f=b+w(a-b). The derivative norm is at most sqrt(w^2+(1-w)^2)+||a-b|| ||grad w||<=1+sqrt(2) because ||grad w||=2||a||||b||/r^3<=1/r. Continuity at zero and splitting line segments there extend the Lipschitz bound globally. Thus the shear and inverse are objectwise bi-Lipschitz. It is not linear since the correction vanishes on both axes and equals a on the diagonal. The explicit correction is not claimed to equal the Haar average.
+
+No finite PL equivariant natural normalization exists in this example. Indeed, any finite continuous PL map between finite sums of the standard SO(2) representation has finitely many derivatives on chamber interiors. Equivariance makes the orbit of each derivative under conjugation a connected subset of a finite set, hence constant. Each derivative thus intertwines the complex structure J (quarter turn). Adjacent affine pieces have a derivative difference of rank at most one by continuity on the separating facet; its image is J-invariant and therefore even-dimensional, so the difference is zero. A generic path across the finite hyperplane arrangement shows all pieces share one derivative and one affine constant. Equivariance forces the constant to be zero. At n=2 a natural linear isomorphism must preserve support blocks (collapse projections); the pair block is invertible. It cannot carry the ordinary fold (v,v,v) to (v,v,0) for nonzero v. This is a finite PL obstruction, not an obstruction to continuous normalization.
+
+## Prior art and limits
+Haar averaging is classical, e.g. Palais, [The Classification of G-Spaces](https://ncatlab.org/nlab/files/Palais_ClassificationOfGSpaces.pdf) (1960), Prop. 1.4.3. Aiello, [Piecewise Linear Equivariant Maps for Compact Groups](https://arxiv.org/abs/2608.21645) (2026-08-21), Lemma 2.4 and Theorem 2.5, establishes broader rigidity on the non-fixed complement of the identity component. No novelty is claimed for either ingredient. The candidate scope refinement is their application to identity-diagonal pointed-grid normalization and its fold obstruction. No compact-group fractional-root classification, general metric optimum, or formal certification is claimed.
