@@ -1,0 +1,19 @@
+# Discrete ordinal minima and represented ordinal minima
+
+2026-12-16 | LRA-011-P1-N3-LIT54. Evidence: elementary direct proofs independently reconstructed; primary references checked as specified. Companion to [P1 v0.6](../foundations/2026-12-15-LRA-011-windowed-laurent-roots-v0.6.md). Attribution clarification, not a priority claim.
+
+## Rank one and strong reducibility
+
+Pauly and Steinberg, [Comparing representations for function spaces in computable analysis](https://doi.org/10.1007/s00224-016-9745-6), published online 12 January 2017, journal 2018, Proposition 1, state the ordinary Weihrauch equivalence of minimum on Baire space and LPO*. They credit Corollary 3.1.4.6 of Pauly's 2007 thesis. The thesis itself has not been retrieved; the attribution is indirect.
+
+For M_omega on nonempty positive enumerations with blanks and discrete output, the strong equivalence M_omega ≡_sW LPO* has the following direct proof. Use LPO output 1 on an all-zero input and 0 otherwise, with the finite parallelized output recording its tuple length. Given n instances, initially set all bits b_i=1 and clear a bit on its first nonzero witness. Emit the running code c=2^n-1+sum_{i<n} 2^i b_i, initially 2^(n+1)-2, including the n=0 case. These codes decrease; the minimum encodes the final tuple. The disjoint code intervals [2^n-1, 2^(n+1)-2] partition the naturals, so an output-only decoder recovers n and the bits.
+
+In the other direction wait for a genuine enumerated number m. Form m+1 LPO inputs, one for each j=0,...,m, whose witness appears if an event <=j is observed (replay the finite history, including m). The least j with output zero is the minimum. No original input is used by either decoder. These elementary reductions strengthen the explicit interface in the cited statement, not its claimed priority. Exact code/length round trips were independently tested for every bit tuple of length 0 through 12.
+
+## Why computable ordinal minimum does not contradict P1
+
+Pauly, [Computability on the space of countable ordinals](https://arxiv.org/abs/1501.00386), version 3 dated 9 April 2017, Proposition 32, p.10, gives a computable countable minimum in the extended COrd representation for sequences of ordinals at least omega with at least one finite (not infinity) value. The representation is built from zero, successor and countable supremum, with an infinite successor nesting for the additional infinity symbol. It does not supply discrete ordinal tuple codes.
+
+For any fixed positive k,n, encode a nonempty positive event enumeration below gamma=omega^k*n by sending a genuine ordinal event beta to a COrd name of omega+beta and a blank to infinity. Finite ordinal tuple codes uniformly give these names using the constructors; addition with fixed left summand omega is strictly increasing as a function of the right summand. Proposition 32 therefore computes a COrd name of omega+min(events). But if gamma contains 0 and 1, the discrete minimum is discontinuous at the enumeration constantly equal to 1: any finite prefix extends to an enumeration containing 0. Consequently no continuous decoder on all the resulting ordinal names can give the discrete minimum. This is a genuine difference of represented interfaces, not a contradiction or a new classification of ordinal-name decoding.
+
+Neumann and Pauly, [A topological view on algebraic computation models](https://doi.org/10.1016/j.jco.2017.08.003), 2018, Proposition 17, supply the adjacent ordinary continuous ordinal-counter hierarchy. Such results do not by themselves give strong output-only product reductions: even constant guesses can have arbitrary Baire outputs whereas a canonical discrete-minimum realizer has countable range. The lab's fixed product/completion and arithmetic realization claims still require their own constructive reductions and independent literature comparison. No assertion that the elementary rank-one equivalence or the general ordinal hierarchy is new.
