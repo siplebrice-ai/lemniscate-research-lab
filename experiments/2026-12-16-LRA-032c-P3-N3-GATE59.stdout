@@ -1,0 +1,23 @@
+phase 0 windows (1, 2, 3) boundary rejected
+blocked 1 capacity 2 unknown [-1, 0, 1] p=0
+commit 1 count 2 mesh 512 increment 2 insert [-1, 0] live []
+commit 2 count 3 mesh 512 increment 1 insert [2] live [(3, 2)]
+blocked 3 capacity 0 unknown [3] withheld probe
+commit 3 count 3 mesh 128 increment 0 insert [] live [(3, 2)]
+phase 0 windows (2, 3) boundary rejected
+blocked 2 capacity 3 unknown [-2, -1, 1, 2] p=0
+commit 2 count 3 mesh 512 increment 3 insert [-2, -1, 2] live [(3, 2)]
+blocked 3 capacity 0 unknown [3] withheld probe
+commit 3 count 3 mesh 128 increment 0 insert [] live [(3, 2)]
+phase 1 windows (1, 2, 3) boundary rejected
+blocked 1 capacity 2 unknown [-1, 0, 1] p=0
+commit 1 count 2 mesh 512 increment 2 insert [-1, 0] live []
+commit 2 count 3 mesh 512 increment 1 insert [2] live [(3, 2)]
+blocked 3 capacity 0 unknown [3] withheld probe
+commit 3 count 3 mesh 128 increment 0 insert [] live [(3, 2)]
+phase 1 windows (2, 3) boundary rejected
+blocked 2 capacity 3 unknown [-2, -1, 1, 2] p=0
+commit 2 count 3 mesh 512 increment 3 insert [-2, -1, 2] live [(3, 2)]
+blocked 3 capacity 0 unknown [3] withheld probe
+commit 3 count 3 mesh 128 increment 0 insert [] live [(3, 2)]
+PASS 96 exact assertions
