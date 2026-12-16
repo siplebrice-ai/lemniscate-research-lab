@@ -1,0 +1,17 @@
+# Finite-prefix stress and far-root obstruction
+2026-12-15 | LRA-032c-Q5-EXEC-X. Evidence: internally checked elementary obstruction; stress harness execution is implementer-reported, independently read back but not independently rerun. Depends on [P3 v0.6](../foundations/2026-12-15-LRA-032c-root-window-compiler-v0.6.md) and the pinned [streaming prefix compiler](../experiments/2026-12-15-LRA-032c-Q5-EXEC-streaming-prefix.py). This does not claim a finite solution to an infinite Type-2 problem.
+
+## No finite certification on a particular input
+Let N=2, E=t d/dt, T=P(E)+t, with P nonzero. Choose P0(z)=z and PH(z)=z+z^2/H for a positive integer H. The homogeneous coefficient recurrence is P(n)x_n+x_(n-1)=0. The first integer root introduces a free coefficient, each next integer root kills the previous free parameter through nonzero intermediate pivots and introduces a new one. Exactly one free parameter survives. Both operators thus have nullity one and, by P3's scoped theorem, sharp quotient bounds equal to their least integer indicial roots: 0 and -H.
+
+Suppose an adaptive finite procedure on P0 observes maximum Cauchy precision M and uses any finite radii S. Choose H>max(2^M,max S). Use identical names for the constant and linear coefficients; on the quadratic coefficient use zero at every precision p<=M, then 1/H at p>M. The first M+1 entries are legal approximations to both zero and 1/H because 1/H<2^-M. Every observed reply and hence every adaptive decision matches the P0 run. No finite observation on this name can certify the sharp bound in the stated class. Independently, restricting exploration to a finite supplied radius list cannot discover the root -H even with unlimited steps. This does not contradict the fair infinite compiler with the A_N oracle.
+
+## Reproduction
+Save the exact base at commit 28202957959b0676a5270400b8dea6d9d4c583fc as lra032c_C_Q5_exec.py and the [stress harness](../experiments/2026-12-15-LRA-032c-Q5-EXEC-X-stress.py) as lra032c_C_Q5_exec_x.py in the same directory, using LF and final newline. Run python lra032c_C_Q5_exec_x.py with assertions enabled, standard library only.
+- Base SHA256: 823e5c80056a96bedb29ffab41f9b6845a143be5f2cc2fee118e7e5e38d20f0d.
+- Reported stress SHA256: d27b1f77992356a3408a52b28b1032b8acf8da93d6b4a35e0ad42717e76ce98c.
+- Reported stdout SHA256: 13f39ef29a9fa457b55302dd6df40c5a06c837ea622534d48860adb1477599f2.
+
+Reported execution: 1000 assertions passed. Two opposite Cauchy biases for z(z^2-2), (z+1)^2(z-4), and z(z+7)(z-9) gave minimum integer roots 0, -1, -7. Exact root counts use multiplicity and the rational predicate R^2>d for the two roots of z^2-d. The last fixture exhibits delayed insertion on both extremes. Two indistinguishability runs used horizon 2000, maximum observed p=22, and H=16777216; both matched traces exactly. Radius lists and horizons were chosen finite to expose particular cases. The finite survivor evaluator is a test oracle, not a computable infinite-input optimizer.
+
+Li and Paulson, J. Automated Reasoning 64 (2020), 331–360, [DOI](https://doi.org/10.1007/s10817-019-09521-3), already establish formalized rectangular root counting via Cauchy indices and the argument principle. The prefix obstruction is standard computable-analysis reasoning applied to the differential sharp-support problem. No priority, peer review, formal proof-assistant certification or uniform stabilization horizon is asserted.
