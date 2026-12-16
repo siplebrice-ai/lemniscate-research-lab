@@ -1,0 +1,16 @@
+# Emitted-prefix versus observer-prefix regression
+2026-12-16 | LRA-032c-Q5-FAIR50-PREFIX. Evidence: source inspection and independent invariant reconstruction; finite execution results reported by experiment author, not independently replayed for this release.
+
+The [regression extension](../experiments/2026-12-16-LRA-032c-Q5-FAIR50-PREFIX-regression.py) leaves the lazy stream generator unchanged. It addresses the observation mismatch documented in [FAIR50](2026-12-15-LRA-032c-Q5-FAIR50-lazy-reproduction.md).
+
+Assume the FAIR49 fixed total fast-Cauchy name, a nonzero polynomial of degree at most N with an integer root, positive integral launch spacing, exact arithmetic, total noninterfering diagnostics and unbounded logical resources. A tick appends its events to a finite list before yielding that list (or one blank). No further tick executes until that list has drained. If m nonblank symbols have been consumed, the emitted events correspond to the first m insert/delete diagnostics. Any outstanding suffix belongs to the final tick. At most N historical labels are inserted because each annulus spends no more than its increment in the multiplicity count. A tick contains at most N insertions, or one old deletion and at most N-1 new insertions (the deleted label was inserted earlier). Thus an observed nonempty batch has at most N-1 unconsumed events after its first symbol. The emitted live set need not equal the diagnostic live set; neither need be nonempty at every intermediate cut. This invariant follows directly from the generator's yield-from statement and budget invariant, not from a finite test horizon.
+
+Concrete reported witness: P=(z-1/256)(z-1), N=2, exact coefficient name, spacing 68. At output cut 325, deletion of the old label has been emitted, but the new insertion is still queued. Cut 326 emits the new insertion. The root 1 is the unique integer root. Fixture-final tests have known true roots and deliberately chosen horizons, not a general stopping certificate.
+
+## Reproduction
+Save the extension as lra032c_C_Q5_prefix50.py. Retrieve the exact repository blobs:
+- base a1464623b84e0c430073189a607db284fc281a52 as lra032c_C_Q5_exec.py;
+- FAIR49 76e71c26573fb26954d2e65083d90d378e53fa91 as lra032c_C_Q5_fair49.py (commit 044c761386cf0ff2ff7658be09b54fb0985ee1a3).
+Run python -B lra032c_C_Q5_prefix50.py with assertions enabled. The extension checks both dependencies against SHA-256 and Git blob hashes. Author-reported extension source SHA-256 245b135b9d1ba4e20504200990b2847a6d98607cd204066205d5e20457e9ba64; stdout SHA-256 54b464f6377730b20aefcc12ccfe63d3f06b579957f4e713882ef87289cf7792. Reported 30,228 assertions across 10,000 symbols and 21 restarted cuts. The earlier baseline 783 assertions was also reported reproduced. Repository source readback matched the supplied code; the execution hashes were not independently verified in this release because direct source transfer failed DNS.
+
+The finite tests corroborate generator semantics, not totality, eventual optimality certification or originality. Root-counting and dovetailing are established machinery; see Li and Paulson, JAR 64 (2020), 331–360, https://doi.org/10.1007/s10817-019-09521-3. This is a regression supplement to P3, not an additional mathematical theorem family.
