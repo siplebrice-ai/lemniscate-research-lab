@@ -1,0 +1,5 @@
+phase -1 windows (1, 2, 3, 4, 5) counts (m,c,segments) [(1, 1, 14), (2, 1, 16), (3, 1, 28), (4, 3, 34), (5, 3, 30)] events [('insert', 1, 1), ('insert', 2, -4), ('insert', 3, 4), ('delete', 3, 4)] leftmost label 2
+phase -1 windows (1, 4, 5) counts (m,c,segments) [(1, 1, 14), (4, 3, 34), (5, 3, 30)] events [('insert', 1, 1), ('insert', 2, -4), ('insert', 3, 4), ('delete', 3, 4)] leftmost label 2
+phase 1 windows (1, 2, 3, 4, 5) counts (m,c,segments) [(1, 1, 14), (2, 1, 16), (3, 1, 28), (4, 3, 34), (5, 3, 30)] events [('insert', 1, 1), ('insert', 2, -4), ('insert', 3, 4), ('delete', 3, 4)] leftmost label 2
+phase 1 windows (1, 4, 5) counts (m,c,segments) [(1, 1, 14), (4, 3, 34), (5, 3, 30)] events [('insert', 1, 1), ('insert', 2, -4), ('insert', 3, 4), ('delete', 3, 4)] leftmost label 2
+PASS four exact certificate-to-gate executions
