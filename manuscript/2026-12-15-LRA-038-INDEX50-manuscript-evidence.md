@@ -1,0 +1,16 @@
+# Manuscript portfolio and evidence update — 2026-12-15
+LRA-038-INDEX50. Supersedes stale companion-evidence labels in the [earlier canonical index](2026-12-15-LRA-038-canonical-manuscript-index.md); historical index and drafts remain unchanged. Working research record, not external refereeing or a priority determination.
+
+| Family | Current consolidated draft and blob | Latest status |
+|---|---|---|
+| P1 | [v0.6](../foundations/2026-12-15-LRA-011-windowed-laurent-roots-v0.6.md), 5d844df803a2941043550ad5abe3a0e80901d686 | Independent internal release audit; polynomial persistence and strong separation integrated. Read with [release errata](2026-12-15-LRA-038-REL49-release-errata.md). Completion companion v0.4 remains the current decoder formulation. |
+| P2 | [v0.7](../geometry/2026-12-15-LRA-034-natural-fractional-inversion-v0.7.md), 63b033029cc49e10e14c4e34903f13df4ca3da6b | Independent internal release audit, conditional on triangular normalization. Read with release errata, [elementary-fold supplement](../geometry/2026-12-15-LRA-034-P2-FOLD49-elementary-collision-test.md) and [scope and obstruction proof](../verification/2026-12-15-LRA-034-P2-FOLD50-scope-and-obstructions.md). No finite uniform size cutoff or arbitrary additional-equivariant root classification. |
+| P3 | [v0.6](../foundations/2026-12-15-LRA-032c-root-window-compiler-v0.6.md), 2bfeac6342e476b197b892ab564e8b940419b0e5 | Independently internally reviewed scalar fixed-nullity-one classification. Supplied-K solver independently reproduced (2,524 assertions); separate Q5 finite and fair lazy stream constructors have independent execution evidence. |
+
+## Executable evidence
+- [Supplied-K exact-source reproduction](../verification/2026-12-15-LRA-017b-CAN-K-S-V-release-reproduction.md): rational limits and exact supplied structural K only. The canonicalization has no uniform precision-cost bound.
+- [Bounded stream replay and duplicate starvation](../verification/2026-12-15-LRA-032c-Q5-EXEC-F-R49-replay-and-starvation.md): 1,952 independent assertions, no unbounded scheduler inferred from finite fixtures.
+- [Lazy stream code](../experiments/2026-12-15-LRA-032c-Q5-FAIR49-lazy-event-stream.py), blob 76e71c26573fb26954d2e65083d90d378e53fa91; [reproduction and scope](../verification/2026-12-15-LRA-032c-Q5-FAIR50-lazy-reproduction.md): exact source and output hash matched in independent process, 783 assertions. Productive stream constructor under stated total-name assumptions, not a finite-time optimum solver. Partial-batch observer tail is not part of the output prefix; existing regression horizons are valid but the general diagnostic comparison requires care.
+
+## Literature boundary
+[Comparative contribution matrix](../bibliography/2026-12-15-LRA-038-LIT50-contribution-boundaries.md) identifies the central candidates and separates established arithmetic, cross-effects, ordinal ranks, forest comparisons, root-counting and dovetailing from the specific new interfaces and classifications. Full Pauly 2007 and Hertling 2020 texts, exact antecedents to fixed-power formulas, and full-rank differential-system theorem comparison remain outstanding. No assertion of originality. Retain all three principal versions pending substantive changes; integrate scoped errata and references at the next justified revision.
