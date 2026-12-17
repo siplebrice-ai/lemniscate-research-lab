@@ -1,0 +1,16 @@
+# Prior-art comparison for two-register commutative polynomial realization
+
+2026-12-17 | LRA-DISC-001-ATTR78 | Attribution supplement to [PLANAR77](../applications/2026-12-17-LRA-DISC-001-PLANAR77-commutative-polynomial-realization.md), commit 6b8dc76cb688f1f7ade794c3c5646fb8edd11f08. Evidence: independent internal proof review and targeted primary-source comparison. No external refereeing or verified priority.
+
+The question is precisely [Clemente's Problem 25.5](https://automata.exchange/25.5-commutative-polynomial-automata-series/) (July 1, 2025): commutativity of every register series in an equivalent finite polynomial automaton, not global commutation of its ambient maps or preservation of its original register count.
+
+The full primary source E. D. Sontag, *Discrete-time polynomial systems with inputs and outputs: structure, reachability, observability, and minimal realizations*, September 29, 2026, [arXiv:2609.36423](https://arxiv.org/abs/2609.36423), [author PDF](https://sontaglab.org/FTPDIR/polynomial_response_maps_new_arxiv_29sep2026.pdf), is now accessible. Sections 5.3 and 7.1–7.4 clarify the following boundaries:
+
+- Theorem 5.3 (printed p. 52) and §7.1 already provide the canonical observation-algebra finite-generation criterion and intermediate-realization algebra framework. Neither is claimed as a contribution.
+- Example 7.3 (printed p. 76) gives the non-finitely-generated observation algebra k[x,xy,xy²,...]; Example 7.5 (p. 80) proves it is integrally closed. This obstruction is prior art, not a new example attributable to this research. Specializing it to a finite alphabet does not make the algebraic phenomenon new.
+- Lemma 7.3 (p. 78) also uses fraction-field intersections to construct stable intermediate algebras. Thus the field-saturation technique is established machinery, alongside Zariski's finite-generation theorem in transcendence degree at most two.
+- The specific scoped theorem candidate in PLANAR77 instead combines these established mechanisms with the separate suffix-series algebras associated to nondominant letters and a polynomial skip-first/selector construction. The inspected results do not by themselves guarantee a finite-type commutative-register realization for arbitrary two-register input automata with rank-dropping maps. The continuous-input polynomial-response model differs from the finite-alphabet problem; no general non-implication theorem is asserted.
+
+Independent internal reconstruction of the reducible curve algebra lemma, rational scalar descent, dominant field action, non-invariant image evaluation and flag assembly found no mathematical erratum. On the Zariski closure of the reachable new states, two transition maps commute by polynomial identity because every new register series is permutation invariant; no commutation claim is made at arbitrary ambient states.
+
+The earlier note's outstanding Sontag comparison is superseded by this bounded comparison. The precise contribution candidate remains the full two-register case of Problem 25.5, not canonical realizations, field saturation, finite generation, or the non-finitely-generated ring. This is not a proof of priority or a solution of the unrestricted problem. Further specialist literature may subsume the theorem; the original note is preserved.
