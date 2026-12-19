@@ -1,0 +1,71 @@
+# Character quotients and conjugacy depth for abelian wreath products
+
+2026-12-19. LRA-LAMP125-CHAR. Evidence status: analytical proof candidate; independent review and originality comparison outstanding. This note supersedes the rank-one *equality* claim in [LAMP124](2026-12-19-LRA-LAMP124-helly-conjugacy-depth.md), not its valid upper-bound argument. All previous files are retained.
+
+## Results
+
+Let A,B be fixed finitely generated abelian groups, with B of free rank k>=1. Use restricted wreath products and the standard finite generating set (acting generators, lamp generators at zero). Write D(n) for the maximal minimal order of a finite group quotient separating nonconjugate pairs of length <=n; use the comparison convention of Ferov–Pengitore (2023).
+
+1. If A is torsion-free, D(n) is polynomially bounded for every fixed k.
+2. For arbitrary A, D(n) <= exp(O(n^min(k,3))) (in particular for finite A). If A has nonzero torsion and k=1, D(n) is exponentially bounded above and below in the comparison convention.
+3. The first conclusion contradicts the claimed superexponential lower bound in Theorem 1.3 of Ferov–Pengitore for A=Z, B=Z^k. The second rules out the proposed exponent n^k in the finite-lamp lower-bound question 6.1 for k>=4. Both upper-bound inequalities of Question 6.2 follow. These conclusions do not depend on TRACE12 or the rational-relation results.
+
+## 1. Orbit sums
+
+Write B=Z^k ⊕ T, T finite, and use additive notation. Let tau_b shift a lamp function by b. Multiplication in A wr B is (f,b)(g,c)=(f+tau_b g,b+c). The difference between conjugating (f,b) by (u,t) and simply translating f by t is (1-tau_b)u. The kernel of the map summing lamps over each coset of <b> equals (1-tau_b)A^(B): on each finite cycle or infinite line, a zero-sum function is the difference of a finitely supported cumulative sum. Thus (f,b),(g,b) are conjugate iff their folded lamp functions F,G on C=B/<b> are translates. Unequal displacements are separated directly by a finite quotient of B of polynomial size (reduce a differing free coordinate modulo an integer larger than its magnitude, or retain T).
+
+For words of length <=n, their support has at most n positions per configuration and each position, and b, has free coordinates of magnitude <=R=O(n), R>=1. Folding does not increase support cardinality or the sum of absolute free coefficients. Choose representatives of each nonzero folded support point from the original supports, hence still in the R-box.
+
+## 2. Displacement-adapted quotient (O(n^k))
+
+If the free part v of b=(v,t_b) is nonzero choose j maximizing |v_j|. Set M=8R+1 and L=<b>+sum_(i != j) M Z (e_i,0). The index is |T| |v_j| M^(k-1): the projection to Z^k has that determinant and L intersects T trivially. If w in L has free coordinates bounded by 4R, write w=s b + M sum_(i != j) u_i(e_i,0). Its j coordinate gives |s v_j|<=4R, so |s v_i|<=4R. Then |M u_i|<=8R and each u_i=0. Hence any such w in L lies in <b>, including its torsion coordinate. If v=0 use L=<b>+M Z^k, with index <=|T| M^k, and the same short-vector property.
+
+Let Q=B/L. It is a quotient of C, and identifies no distinct points of either folded support. If the projected configurations are translates, fix a matched support point x0,y0. Any other matched pair x,y then satisfies (y-x)-(y0-x0) in L; its representative has free coordinates <=4R, so it lies in <b>. All matches therefore lift with a single translation in C, with coefficients preserved. Empty supports and unequal cardinalities follow from injectivity. This contradicts nontranslation. The induced surjection A wr B -> A wr Q kills the common displacement and preserves nonconjugacy.
+
+This reconstructs the O(n^k) replacement for Proposition 4.10 in Ferov–Pengitore. The improvement comes from choosing a lattice adapted to b, not a uniform coordinatewise modulus.
+
+## 3. A rank-independent O(n^3) spatial quotient
+
+We need only preserve a finite list of nonzero elements of C. Put in the list every nonzero difference of two points within either support, so each support remains injective. If the supports have equal nonzero size, choose x0 in supp F. For each y in supp G, the candidate shift t=y-x0 fails: choose x in supp F for which F(x) differs from G(x+t). Such an x exists because the sizes are equal. If x+t is in supp G, injection preserves its mismatched value. Otherwise add all the nonzero differences x+t-y' for y' in supp G to the list. This prevents a false match for x. If sizes differ or one support is empty, no extra constraints are needed.
+
+The list has O(n^2) entries and each has a representative w=(z,t_w) with ||z||_infty<=4R. It suffices to keep every entry nonzero in a finite quotient of C: injection preserves sizes and values, and any candidate projected translation must match x0 to some y. Its selected mismatch then survives.
+
+If v != 0, choose j as above. Define D0=(Z ⊕ T)/<(v_j,t_b)>, of order |v_j||T|. The map (z,t_w) -> (z_j,t_w) mod this subgroup annihilates b. For an entry with z rationally parallel to v, vanishing in D0 implies (z_j,t_w)=s(v_j,t_b) for an integer s. Parallelism and v_j !=0 then imply w=s b, excluded by the list. All such entries are separated already.
+
+For the remaining entries pick a prime p exceeding max(8R^2, number of entries, R, 2), but O(n^2), by Bertrand's postulate. Each nonparallel z has a nonzero 2x2 minor with v of magnitude <=8R^2, so remains nonparallel modulo p. In the space of linear forms lambda on F_p^k annihilating v, the forms also annihilating any given such z comprise a proper hyperplane, hence fraction 1/p. The union of all these hyperplanes is strictly smaller than the space, since p exceeds the number of constraints. Choose lambda outside the union. If k=1 there are no nonparallel entries, and the second factor can be omitted. The combined map to D0 × F_p annihilates b and separates the list. Take its image Q, of order O(n^3).
+
+If v=0, use D0=T/<t_b>, keep this torsion projection, and choose a linear form on all F_p^k avoiding the hyperplanes for nonzero free vectors. Entries with z=0 are separated by D0. The bound in this case is even O(n^2). The proof requires only elementary finite-vector-space counting, not any probabilistic assumption. Taking the better of Sections 2 and 3 gives |Q|=O(n^min(k,3)).
+
+## 4. Fourier/Helly compression of the lamp quotient
+
+Let F,G:Q -> Z^a be the resulting nontranslate configurations, with each coordinate magnitude <=W=O(n), where Q is finite abelian of bounded generator rank h<=d(B). Put e=exp(Q) (e=1 for the trivial group). Linnik's theorem supplies a prime ell≡1 mod e(2W+2), with ell <= C(e(2W+2))^L for absolute constants C,L. In particular ell>2W, e divides ell-1, and ell is polynomial in n. Reduction modulo ell preserves every original coordinate equality and inequality.
+
+Over F_ell, the characters chi:Q -> F_ell^× form a complete Fourier basis: decompose Q into cyclic factors and use the invertible discrete Fourier matrices for those factors, since each order divides ell-1. Define E_(chi,i)(F)=sum_x F_i(x)chi(x), for i=1,...,a. Then E_(chi,i)(tau_t F)=chi(t)E_(chi,i)(F). For each (chi,i), let S_(chi,i)={t in Q: E_(chi,i)(G)=chi(t)E_(chi,i)(F)}. Each S is empty, all of Q, or a coset of ker chi. The intersection over all pairs is empty: a common t would imply equality of the translated vectors by Fourier invertibility.
+
+We recall the bounded-rank coset Helly argument. If finitely many cosets in Q have empty intersection, there is a primary component of Q where their projections are inconsistent (subgroups split into primary parts), or one coset is empty. On that p-primary component let H_i be the subgroups. Their annihilators in the dual generate a subgroup J of generator rank <=h. A basis of J/pJ chosen from the annihilator union lifts to generators of J by finite p-group Nakayama. Thus at most h annihilators already generate J, and the corresponding H_i have the full intersection subgroup. If the corresponding cosets intersect, their intersection is a coset of that subgroup; one additional coset must be disjoint from it. At most h+1 constraints therefore suffice. This is an established Helly principle, not a novelty claim.
+
+Choose at most h+1 Fourier coordinates witnessing empty intersection, and let V=F_ell^s with s<=h+1, acted on by Q via the selected diagonal characters. The evaluation map E:(Z^a)^(Q) -> V is Q-equivariant. Hence (F,t) -> (E(F),t) is a homomorphism into V ⋊ Q. Our two images have zero displacement (Section 2 or 3 kills b); for elements in the abelian base, conjugacy in V ⋊ Q is precisely membership in one Q-orbit. The selected constraints forbid it. The image of the homomorphism is an actual finite quotient of the original wreath product, of size at most |Q| ell^(h+1), polynomial in n. Nonconjugacy in the target implies nonconjugacy in the image. This proves result 1 without any prior lower bound.
+
+For A=Z^a ⊕ U with U finite, retain the entire U^Q as an additional Q-module alongside V. Include the single torsion-translation constraint (empty or a coset of its stabilizer) in the Helly family, which is inconsistent by Fourier completeness and exact torsion retention. Choose at most h+1 constraints; retain the full torsion module regardless of whether its constraint was selected. The same construction gives a quotient of size <= |Q| |U|^|Q| ell^(h+1). For finite A, omit the free part. This proves result 2's upper bound, and shows that nonzero torsion, rather than infinite lamp rank, is the relevant obstruction in this construction.
+
+## 5. Correction to the published integer-lamp lower-bound example
+
+Ferov–Pengitore, Proposition 3.3, pp. 2:15–2:17, use alpha=lcm(1,...,q-1) and b=2^j>=alpha, with j minimal. Their two elements in Z[x,x^-1] ⋊ Z have lamp polynomials alpha(x^b-1) and alpha(x^b-1+x^(b/2)-1), and displacement b. Take ell≡1 mod b prime by Linnik and a primitive b-th root zeta in F_ell (for b>=2). Since ell>b>=alpha, alpha is nonzero modulo ell. Evaluation x->zeta, and cursor reduction mod b, define a homomorphism to F_ell ⋊ C_b. The first element maps to (0,0), the second to (-2alpha,0), nonzero for odd ell. The target order b ell is polynomial in b, hence in the lengths (which are at least b). This directly contradicts the asserted lower estimate q^b for this family as q grows, irrespective of the new general theorem.
+
+The erroneous inference on page 2:16 is that a faithful cyclic action with generator of order b in a finite quotient ring of characteristic d forces ring size d^b. Multiplicative order does not imply additive linear independence of the powers. E.g. F_5 has characteristic 5 and contains an element 2 of order 4, but has only 5 elements, not 5^4. The quotient ideal (5,x-2) illustrates this precisely. Moreover, faithfulness of an action in general does not imply freeness. These objections concern the proof as printed; the explicit evaluation family and Section 4 independently contradict the claimed general lower bound for torsion-free lamps. Accordingly LAMP124's reliance on that lower bound for a sharp asymptotic equality is withdrawn. Its upper bound remains valid but is superseded here.
+
+## 6. Finite-lamp lower bound without an unproved primitive-root hypothesis
+
+For a nonzero finite-order lamp in A, choose an element a of prime order p. Choose an infinite-order acting generator t in the free factor of B. For b=p^j (j>=1), consider (0,bt) and (a shifted by p^(j-1)t minus a,bt). They are not conjugate: their orbit sums on B/<bt> are respectively zero and nonzero. Their lengths are O(b).
+
+For any finite quotient separating them, let V be the image of the elementary abelian p-subgroup of lamps on Zt generated by a, and T0 the linear automorphism on V induced by t. Write w for the image of the lamp a at zero. In W=V/(T0^b-I)V, the class of (T0^(b/p)-I)w must be nonzero; otherwise conjugation by a member of V makes the two images conjugate. In characteristic p, T0^b-I=(T0-I)^b and T0^(b/p)-I=(T0-I)^(b/p). Thus the nilpotent operator S=T0-I on W has S^(b/p)w nonzero. The chain w,S w,...,S^(b/p)w is linearly independent (apply sufficiently high powers to a putative dependence, using nilpotence), or equivalently the cyclic nilpotent module has length >=b/p+1. Hence |V|>=|W|>=p^(b/p+1). This is a lower bound for every separating quotient. The geometric sequence b=p^j has bounded successive ratios, yielding 2^n ≼ D(n). No Artin primitive-root assertion is required. The same reasoning works when A is infinite but has torsion, since we use an embedded prime-order lamp, not a retraction. Combined with Section 4, this yields exponential equivalence for k=1 with nonzero torsion.
+
+## 7. Literature and limitations
+
+Primary antecedents:
+- M. Ferov and M. Pengitore, Bounding conjugacy depth functions for wreath products of finitely generated abelian groups, JGCC 15 (2023), DOI 10.46298/jgcc.2023.15.1.11728, https://gcc.episciences.org/11728/pdf, Theorem 1.3, Propositions 3.1, 3.3, 4.10–4.13, Questions 6.1–6.2.
+- M. Ferov and M. Pengitore, Quantifying conjugacy separability in wreath products of groups, QJM 73 (2022), DOI 10.1093/qmath/haac031.
+- M. Domokos and E. Szabó, Helly dimension of algebraic groups, JLMS 84 (2011), DOI 10.1112/jlms/jdq101.
+- U. V. Linnik, On the Least Prime in an Arithmetic Progression I–II, Mat. Sbornik 15 (1944), 139–178, 347–368.
+
+Novelty hypotheses: the use of boundedly many character evaluations to give polynomial-size quotients for torsion-free lamps, and the short list of mismatch constraints with rank-independent spatial quotient, are the specific prospective contributions; Fourier decomposition, Linnik, Helly and elementary counting are standard. Existing equivalent upper bounds or character-quotient constructions would narrow or defeat these originality hypotheses. No priority or peer review is claimed. The polynomial exponent need not be optimal; the finite-lamp lower exponent for ranks 2 and 3 and any stronger superlinear lower bound in higher ranks remain unresolved. The explicit correction and the two general upper bounds are the material obligations for independent review.
